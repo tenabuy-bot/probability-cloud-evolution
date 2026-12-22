@@ -1,0 +1,1244 @@
+% ============================================================================
+% Theory of Probability Cloud Evolution (v1.0.0 — Final Archival Preprint)
+% Author: Wei Xiong (熊巍)
+% Target: Zenodo DOI Archival / arXiv-style Preprint / GitHub Release
+% Recommended TeX engines: XeLaTeX or LuaLaTeX (for native UTF-8 Chinese name),
+% or pdfLaTeX (uses CJKutf8 if installed; otherwise replace \cjkauthor in preamble).
+% ============================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+  \usepackage{CJKutf8}
+  \newcommand{\cjkauthor}{\begin{CJK*}{UTF8}{gbsn}熊巍\end{CJK*}}
+\else
+  \usepackage{fontspec}
+  \usepackage{xeCJK}
+  \newcommand{\cjkauthor}{熊巍}
+\fi
+
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage[hidelinks,
+  pdftitle={Theory of Probability Cloud Evolution: A Stratified 3+2 Axiomatic Framework for Non-Equilibrium Dynamics, Agential Emergence, and Mechanically Verified Convergence},
+  pdfauthor={Wei Xiong},
+  pdfsubject={Non-equilibrium stochastic dynamics, axiomatic foundations, causal inference, formal verification in Lean 4},
+  pdfkeywords={Probability cloud evolution, stratified 3+2 axioms, Fokker-Planck H-theorem, Wasserstein geometry, structural causal models, multi-agent synergy, Lean 4 formal verification}
+]{hyperref}
+
+\geometry{margin=2.4cm, top=2.5cm, bottom=2.5cm}
+
+% Safe verbatim-like Lean identifier command (breaks cleanly at '.' and '_')
+\DeclareUrlCommand\leanid{\def\UrlFont{\footnotesize\ttfamily}\def\UrlBreaks{\do\.\do\_}}
+
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{axiomdef}[theorem]{Axiom}
+\newtheorem{lawdef}[theorem]{Derived Law}
+\newtheorem{counterexample}[theorem]{Counterexample}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Mathematical shorthands
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\DKL}{D_{\mathrm{KL}}}
+\newcommand{\DJS}{D_{\mathrm{JS}}}
+\newcommand{\Wtwo}{W_2}
+\newcommand{\doop}{\operatorname{do}}
+\newcommand{\FinDist}{\mathsf{FinDist}}
+\newcommand{\LayerA}{\textup{\textsc{Layer~A}}}
+\newcommand{\LayerBPhys}{\textup{\textsc{Layer~B-Phys}}}
+\newcommand{\LayerB}{\textup{\textsc{Layer~B}}}
+\newcommand{\LayerC}{\textup{\textsc{Layer~C}}}
+\newcommand{\Rord}{\boldsymbol{R}}
+
+\setlist[itemize]{leftmargin=1.8em, itemsep=2pt, topsep=4pt}
+\setlist[enumerate]{leftmargin=2.0em, itemsep=2pt, topsep=4pt}
+
+\title{\textbf{Theory of Probability Cloud Evolution: A Stratified 3+2 Axiomatic Framework for Non-Equilibrium Dynamics, Agential Emergence, and Mechanically Verified Convergence}}
+
+\author{
+  Wei Xiong (\texorpdfstring{\cjkauthor}{Wei Xiong})\thanks{Independent Researcher. ORCID: \texttt{0009-0003-1484-4984} (placeholder; % Replace with registered ORCID
+  to be linked upon Zenodo/ORCID minting). Code and Lean~4 formalization repository: \url{https://github.com/tenabuy-bot/probability-cloud-evolution}. Zenodo archival DOI: \texttt{10.5281/zenodo.24454845}.}
+}
+
+\date{Version \texttt{v1.0.0} (Final Archival Preprint $\cdot$ December 21, 2026)}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Classical point-trajectory determinism breaks down across chaotic nonlinear systems, quantum measurement back-action, and reflexive multi-agent dynamics, while existing interdisciplinary complexity frameworks routinely conflate deductive mathematical theorems, falsifiable physical conjectures, parameterized empirical models, and philosophical interpretations. We present \emph{Theory of Probability Cloud Evolution} (\texttt{v1.0.0}), a substrate-independent axiomatic framework for generalized non-equilibrium evolutionary dynamics structured around four core contributions. First, we introduce a strict \emph{stratified 3+2 axiomatic architecture} that decouples objective agentless cosmic dynamics from agential laws: Layer~0 comprises three purely objective, pairwise strictly independent meta-axioms---\textbf{M1} (Probabilistic Dissipation and Objective Record Locking), \textbf{M2} (Metastable Attractor Basins and Saddle Barriers), and \textbf{M3} (Universal Coupling and Spectral Resonance)---whose joint consistency, 3/3 pairwise independence, and non-entailment of agency are proved constructively via explicit models and countermodels. Crossing a four-stage structural \emph{Agent Birth Phase Gate} conditionally derives Layer~1 agential laws---\textbf{P1} (Selection as Collapse) and \textbf{P2} (Intelligence as Generalized Effective Chain Volume and Control-Entropy Cost)---alongside a second-order recursive reweighting theorem for free agents ($K \ge 2$). Second, we establish a four-tier epistemic passport (\LayerA, \LayerBPhys, \LayerB, \LayerC) and a mechanically verified \emph{Cross-Book Falsification Firewall} (MIC-1--4) isolating the mathematical truth and physical applicability of the generalized framework from any specific microscopic physical instantiation. Third, we prove quantitative laws spanning non-equilibrium Fokker--Planck H-theorems, $k$-step Landauer erasure bounds, multi-agent normalized total-correlation synergy ($\eta \le 1 - 1/M$ with diagonal attainment and Bhattacharyya overlap bounds), five emergence mechanisms (T1 Logic, T2 Structural Causal \texttt{do}-Intervention and observational non-identifiability, T3 Koopman time-invariants and Truth-Degree window monotonicity, T4 Metacognitive calibration versus qualia demarcation, and T5 bistable civilization synergy phase transition), biogenesis error thresholds, algorithmic undecidability, finite-time discrete Gr\"onwall $O(\sigma^2)$ convergence to narrow deterministic order dynamics, and exact failure-value ($p_3 \approx 0.6823278$) and interior exploration ($\varepsilon^* = \beta/(\alpha+\beta)$) optima. Fourth, every formalizable \LayerA{} proposition---all \textbf{80 theorems and boundary counterexamples} across nine modules in \texttt{ProbabilityCloudStrict}---is mechanically verified in Lean~4 (\texttt{v4.14.0} + Mathlib4) with zero \texttt{sorry} placeholders and zero custom axioms, accompanied by three preregistered out-of-sample falsification protocols (Lock~4) governing the empirical fate of all \LayerB{} models.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Probability cloud evolution; stratified 3+2 axioms; non-equilibrium Fokker--Planck dynamics; 2-Wasserstein geometry; agential emergence; structural causal models; multi-agent synergy; Gr\"onwall asymptotic convergence; Lean~4 formal verification.
+
+\medskip
+\noindent\textbf{MSC 2020 Subject Classification:} 37A50, 60J60, 68V20, 62D20, 94A17, 92D15.
+
+\tableofcontents
+\newpage
+
+% ============================================================================
+\section{Introduction, Epistemic Stratification, and Verification Architecture}
+\label{sec:intro}
+% ============================================================================
+
+\subsection{Motivation: Beyond Point-Trajectory Determinism and Interdisciplinary Conflation}
+
+For more than two centuries after Laplace's 1814 deterministic manifesto~\cite{Laplace1814}, scientific modeling rested upon three implicit ontological postulates: (i) every physical or socioeconomic entity is losslessly represented as a zero-volume point $x(t) = (q(t), p(t))$ bounded by a rigid shell; (ii) initial states are empirically accessible to arbitrary precision without observational back-action ($\|\delta x_0\| \to 0$); and (iii) neighboring trajectories remain locally close over long horizons, exhibiting at most polynomial error growth. Within integrable, weakly coupled, low-variance equilibrium regimes, these postulates delivered extraordinary predictive precision. Yet across three ubiquitous domains---deterministic chaos with positive maximal Lyapunov exponent ($\lambda_{\max} > 0$), microscopic quantum-measurement back-action, and open reflexive multi-agent systems---all three postulates collapse simultaneously.
+
+Equally damaging, however, has been a recurring methodological pathology in grand interdisciplinary syntheses: the unstratified conflation of deductive mathematical theorems, specific microscopic physical hypotheses, parameterized empirical engineering heuristics, and philosophical value claims. When a framework bundles these categories together, two opposite failures occur: either a single falsified empirical parameter is mistaken for a refutation of sound mathematics, or untestable metaphysical metaphors masquerade as theorems.
+
+The present archival preprint (\texttt{v1.0.0}) consolidates the formal mathematical, dynamical, causal, and verification architecture of the \emph{Theory of Probability Cloud Evolution}, occupying the generalized dynamical middle tier (\emph{Becoming}) of a three-monograph research trilogy nested as \emph{Being} (Book~I: \emph{Continuous-Ontology Causal Growth Framework v2.0}) $\to$ \emph{Becoming} (Book~II: the present framework) $\to$ \emph{Ordering \& Meaning} (Book~III: \emph{Unified Theory of Order and Freedom}). Rather than anchoring generalized evolutionary dynamics to any single conjectural micro-physics or relying on informal prose derivations, we enforce four architectural guarantees: (1) strict separation of objective agentless cosmic axioms from conditionally derived agential laws (the \emph{3+2 stratified axiomatic system}); (2) explicit four-tier epistemic tagging; (3) a mechanically verified cross-book falsification firewall; and (4) complete machine-checked verification of all \textbf{80} core mathematical theorems and boundary counterexamples in the Lean~4 proof assistant~\cite{deMouraUllrich2021} (\texttt{ProbabilityCloudStrict}).
+
+\subsection{Four-Tier Epistemic Stratification (\LayerA{} / \LayerBPhys{} / \LayerB{} / \LayerC)}
+\label{sec:epistemic-passport}
+
+Every proposition in this work carries an explicit \emph{epistemic passport} prohibiting category errors across mathematical proof, physical conjecture, empirical modeling, and philosophical synthesis (Table~\ref{tab:epistemic-layers}).
+
+\begin{table}[htbp]
+\centering
+\caption{Four-tier epistemic stratification governing all claims in the Theory of Probability Cloud Evolution.}
+\label{tab:epistemic-layers}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}>{\bfseries}p{2.2cm}p{3.4cm}p{5.0cm}p{4.6cm}@{}}
+\toprule
+Tier & Category & Verification & Representative Results \\
+\midrule
+\LayerA & Substrate-independent formal theorems & Deductive proof from explicit definitions; zero circularity, zero custom axioms; 80/80 machine-verified in Lean~4 (\texttt{v4.14.0}). Unconditionally immune to physical falsification. & M1--M3 consistency \& 3/3 independence; agentless cosmos; conditional P1/P2; $K\ge 2$ reweighting; Lyapunov horizon; Gibbs/H-theorem; $k$-step Landauer; $\eta \le 1-1/M$; SCM \texttt{do}-calculus; Koopman invariance; discrete Gr\"onwall convergence; Eigen, Cantor, Halting; $p_3$ and $\varepsilon^*$ optima. \\
+\LayerBPhys & Pluggable physical instantiation anchors & Concrete 3+1D physical mechanisms inherited from Book~I v2.0; subject to five zero-escape experimental locks (2026--2035). Falsification triggers interface swap only. & Causal growth poset $(\mathcal{C},\prec)$; dual-ruler scales ($\ell_k=42.12\,\mu\mathrm{m}$, $\Gamma_{\mathrm{CQ}}\propto M^2$); layered CPTP master equation; regular black-hole $0.522\,\mathrm{K}$ silence; open causal dark energy ($\gamma_{\mathrm{DE}}=1/6$). \\
+\LayerB & Phenomenological bridges \& empirical models & Adds explicit auxiliary assumptions, existence conditions, or fitted parameters beyond \LayerA; adjudicated by preregistered out-of-sample tests (Lock~4). & Cosmic passage across the Agent Birth Gate; multilinear output $Q=\lambda Z_G Z_R K_c$; $10\%$ exploration ($\alpha=9\beta$); causal propagation depth $\le 3$; crisis early-warning indicators; Tracks A, B, and C. \\
+\LayerC & Philosophy of science \& normative orientation & Ontological interpretation, history of science, subjective qualia boundary, and Humean \emph{ought}-domain value orientation; never disguised as proof. & Ontological probability interpretation; Hard Problem of subjective qualia; five biogenesis transitions narrative; carbon--silicon governance pact; cosmic orientation ideals. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The Cross-Book Falsification Firewall (MIC-1--4) and Constructive Isolation}
+\label{sec:firewall}
+
+A standard objection to multi-volume theoretical programs is ``weakest-link contagion'': if Book~I commits to high-risk experimental falsification tests (e.g., short-range gravity softening at $40/30/20\,\mu\mathrm{m}$ or gravitational entanglement tests), does empirical refutation of a physical branch collapse Book~II? We resolve this via a software-engineering distinction between an \emph{abstract interface specification} and a \emph{hot-swappable physical implementation}. Specifically, Book~II requires only four \textbf{Minimal Interface Contracts (MIC-1--4)} from any underlying physical world:
+\begin{description}[leftmargin=1.6em, style=nextline]
+  \item[MIC-1 (Probabilistic State Space).] Operational physical states are represented by probability measures on a measurable space (classical) or density operators on a Hilbert space (quantum).
+  \item[MIC-2 (Trace-Preserving Evolution).] Coarse-grained temporal evolution is governed by trace-preserving Markov kernels or completely positive trace-preserving (CPTP) maps (or their continuous-time generators), conserving total probability mass.
+  \item[MIC-3 (Barrier-Protected Irreversible Classical Records).] There exist metastable physical record carriers protected by free-energy barriers such that super-threshold perturbations lock macroscopic classical records irreversible over observational timescales, without requiring conscious observers.
+  \item[MIC-4 (Generalized Second Law and Landauer Bound).] Total entropy of system plus thermal environment is non-decreasing ($\Delta S_{\mathrm{tot}} \ge 0$), and logical erasure of $\Delta I$ nats incurs heat dissipation $\Delta Q \ge k_B T \Delta I$.
+\end{description}
+
+This induces a two-tiered firewall:
+\begin{enumerate}
+  \item \emph{Unconditional Mathematical Truth Isolation}: Every \LayerA{} theorem is an implication of the form ``if premises hold, then conclusion holds.'' Its validity is completely invariant under all empirical outcomes.
+  \item \emph{Conditional Physical Applicability Isolation}: Empirical applicability to our universe depends solely on MIC-1--4. If a Book~I physical branch is falsified (e.g., graviton-mediated entanglement is detected in BMV experiments), only that \LayerBPhys{} plugin is replaced by another MIC-compliant realization (such as environmental decoherence or quantum-gravitational decoherence). Conversely, if MIC-1--4 themselves were experimentally violated (e.g., sustained spontaneous global entropy decrease), the physical applicability domain of Book~II would genuinely shrink---preserving honest scientific falsifiability.
+\end{enumerate}
+
+In our Lean~4 closure module, the logical compatibility of Book~I falsification with Book~II survival is proved in pure constructive logic, depending on \emph{literally zero axioms} (not even propositional extensionality, classical choice, or quotient soundness):
+
+\begin{theorem}[Cross-Book Falsification Firewall Isolation; \LayerA, \leanid{ProbabilityCloudStrict.V90.falsification_firewall_isolation}]
+\label{thm:firewall-isolation}
+Let $\mathsf{CrossBookWorld}$ encode four propositions $(\mathsf{layerAMath}, \mathsf{abstractMIC}, \mathsf{book1Specific}, \mathsf{book2Core})$, and define the architectural interface specification
+\[
+  \mathsf{FirewallSpec}(W) :\iff (\mathsf{book1Specific} \to \mathsf{abstractMIC}) \;\wedge\; (\mathsf{layerAMath} \wedge \mathsf{abstractMIC} \to \mathsf{book2Core}).
+\]
+Then the following three statements hold constructively with zero axiom dependencies:
+\begin{enumerate}
+  \item \emph{Joint consistency}: $\exists W,\; \mathsf{FirewallSpec}(W) \wedge W.\mathsf{book1Specific} \wedge W.\mathsf{book2Core}$;
+  \item \emph{Falsification insulation}: $\exists W,\; \mathsf{FirewallSpec}(W) \wedge \neg W.\mathsf{book1Specific} \wedge W.\mathsf{abstractMIC} \wedge W.\mathsf{book2Core}$;
+  \item \emph{Non-entailment}: $\neg\bigl(\forall W,\; \mathsf{FirewallSpec}(W) \to W.\mathsf{book2Core} \to W.\mathsf{book1Specific}\bigr)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Instantiate $W_{\mathrm{both}} := \langle \top, \top, \top, \top \rangle$ for~(1) and $W_{\mathrm{ins}} := \langle \top, \top, \bot, \top \rangle$ for~(2). In $W_{\mathrm{ins}}$, the implication $\bot \to \top$ holds vacuously by ex falso quodlibet, while $\top \wedge \top \to \top$ holds trivially; hence $\mathsf{FirewallSpec}(W_{\mathrm{ins}})$ holds alongside $\neg W_{\mathrm{ins}}.\mathsf{book1Specific}$ and $W_{\mathrm{ins}}.\mathsf{book2Core}$. Applying any universal claim $\forall W, \mathsf{FirewallSpec}(W) \to W.\mathsf{book2Core} \to W.\mathsf{book1Specific}$ to $W_{\mathrm{ins}}$ yields $\bot$, establishing~(3).
+\end{proof}
+
+\subsection{The Five-Lock Hard-Science Engineering Methodology and 80-Theorem Lean~4 Audit}
+\label{sec:five-locks}
+
+To prevent conceptual drift, the entire framework is bound by five engineering locks:
+\begin{enumerate}
+  \item \textbf{Lock~1 (Minimal Subject--Object Decoupled Axiom Base)}: Compress objective cosmic postulates to three strictly pairwise independent axioms (M1--M3) and conditionally derive agential laws (P1--P2) across an explicit structural phase gate.
+  \item \textbf{Lock~2 (Zero Circularity and Boundary Counterexamples)}: Prohibit backward-engineered definitions and vacuous \texttt{axiom} stubs; pair positive theorems with explicit formalized counterexamples delineating exact failure boundaries.
+  \item \textbf{Lock~3 (Asymptotic Degeneration Compatibility and Thermodynamic Ledger Closure)}: Prove genuine calculus-based convergence to narrow deterministic order theory while closing local entropy reduction against Landauer environmental dissipation.
+  \item \textbf{Lock~4 (Preregistered Out-of-Sample Exclusive Falsification)}: Subject all \LayerB{} engineering models to pre-locked public-dataset out-of-sample benchmarks with explicit kill-switch criteria (Section~\ref{sec:lock4}).
+  \item \textbf{Lock~5 (Open-Source Dual Verification CI)}: Release the complete Lean~4 repository \texttt{ProbabilityCloudStrict} under open audit via \texttt{lake build} and verbatim \texttt{\#print axioms} inspection alongside reproducible empirical protocols.
+\end{enumerate}
+
+The companion Lean~4 library \texttt{ProbabilityCloudStrict} compiles cleanly under \texttt{leanprover/lean4:v4.14.0} with Mathlib4 (\texttt{EXIT=0}, zero errors, zero warnings, zero \texttt{sorryAx}, and zero custom axioms). Across nine structured modules, exactly \textbf{80 theorems and boundary counterexamples} are audited verbatim in \texttt{lean4\_axiom\_audit\_80\_theorems.log}:
+\begin{itemize}
+  \item \textbf{1 pure constructive theorem} depending on \emph{zero axioms}: \leanid{ProbabilityCloudStrict.V90.falsification_firewall_isolation};
+  \item \textbf{2 computability theorems} depending solely on \texttt{[propext]}: \leanid{ProbabilityCloudStrict.Ch4.cantor_universal_strictly_exceeds_algorithmic} and \leanid{ProbabilityCloudStrict.Ch4.halting_problem_undecidable};
+  \item \textbf{77 real-analytic, probabilistic, and dynamical theorems} depending solely on Lean's three standard classical foundation axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+\end{itemize}
+Section~\ref{sec:audit-appendix} tabulates all 80 exact declaration identifiers and their module-by-module axiom profiles. Throughout this paper, every cross-book symbol is disambiguated: $\Omega$ denotes a probability sample space (distinct from the causal poset $(\mathcal{C},\prec)$ and cosmological density fractions $\Omega_m, \Omega_{\mathrm{DE}}$); $R(t)$ denotes reachable set radius and $R(\omega)$ Lorentzian resonance response (distinct from Ricci curvature $\mathrm{R}$ and Book~III's complex order scalar $\Rord = R_{\mathrm{real}} + i R_{\mathrm{imag}}$); $K$ denotes recursive self-reference order (distinct from Book~III's control strength $K_c$ and primal value source $K_0$); $\eta$ denotes multi-agent total-correlation synergy (distinct from Book~I's classical--quantum diffusion weight $\eta_{\mathrm{CQ}} = 0.5$); and $\gamma$ denotes damping, causal decay, or meta-reweighting strength (distinct from Book~I's dark-energy coupling $\gamma_{\mathrm{DE}} = 1/6$).
+
+% ============================================================================
+\section{Probabilistic Ontology Foundations, Predictability Horizons, and Wasserstein Geometry}
+\label{sec:foundations}
+% ============================================================================
+
+\subsection{Dynamical Breakdown of Point Trajectories: The Lyapunov Horizon}
+
+Even in strictly deterministic autonomous ordinary differential equations $\dot{x} = f(x)$ on $\R^d$ with zero external noise, infinitesimal initial perturbations $\delta x_0$ evolve along the tangent flow $\frac{d}{dt}\delta x(t) = J(x(t))\delta x(t)$, where $J = \partial f/\partial x$. By Oseledets' multiplicative ergodic theorem~\cite{Oseledets1968}, the maximal Lyapunov exponent
+\[
+  \lambda_{\max} = \lim_{t\to\infty}\lim_{\|\delta x_0\|\to 0}\frac{1}{t}\ln\frac{\|\delta x(t)\|}{\|\delta x_0\|}
+\]
+governs asymptotic exponential stretching. In chaotic regimes ($\lambda_{\max} > 0$), operational trajectory predictability hits an insurmountable logarithmic wall.
+
+\begin{theorem}[Chaotic Logarithmic Predictability Horizon; \LayerA, \leanid{ProbabilityCloudStrict.Ch1.lyapunov_predictability_horizon}]
+\label{thm:lyapunov-horizon}
+For any Lyapunov rate $\lambda > 0$, initial measurement error $\delta_0 > 0$, macroscopic failure tolerance $\Delta > 0$, and precision improvement factor $k > 0$, define $t_{\mathrm{pred}}(d) := \frac{1}{\lambda}\ln(\Delta / d)$. Then:
+\[
+  \delta_0 e^{\lambda t_{\mathrm{pred}}(\delta_0)} = \Delta, \qquad
+  t_{\mathrm{pred}}(\delta_0 / k) - t_{\mathrm{pred}}(\delta_0) = \frac{1}{\lambda}\ln k.
+\]
+\end{theorem}
+
+\begin{remark}[Numerical Benchmarks and Rigor Caveats (\LayerB)]
+\label{rem:chaos-benchmarks}
+Precision improvement enters $t_{\mathrm{pred}}$ exclusively inside the natural logarithm. Two canonical physical benchmarks require dimensional and numerical care:
+\begin{enumerate}
+  \item \emph{Lorenz Attractor}: At standard parameters $(\sigma, \rho, \beta) = (10, 28, 8/3)$, the maximal Lyapunov exponent is $\lambda_{\max} \approx 0.9056$ in \emph{dimensionless} model-time units (never $\text{s}^{-1}$).
+  \item \emph{Planar Double Pendulum}: With massless rigid rods $l_1 = l_2 = 1\,\mathrm{m}$, point masses $m_1 = m_2 = 1\,\mathrm{kg}$, and $g = 9.81\,\mathrm{m/s^2}$, fourth-order Runge--Kutta integration ($\Delta t = 2 \times 10^{-3}\,\mathrm{s}$, $1000\,\mathrm{s}$ horizon, relative energy drift $< 10^{-6}$) coupled with Benettin tangent-vector renormalization yields $\lambda_{\max} \approx 0.91\,\mathrm{s}^{-1}$ for horizontal rest release $(\theta_1,\theta_2) = (\pi/2, \pi/2)$ (verified across two independent initial perturbation directions), and $\lambda_{\max} \approx 0.24\,\mathrm{s}^{-1}$ when only the outer arm is released horizontally. At $\lambda_{\max} \approx 0.91\,\mathrm{s}^{-1}$ and $\Delta = 1\,\mathrm{rad}$, reducing initial angular error to $\delta_0 = 10^{-12}\,\mathrm{rad}$ yields $t_{\mathrm{pred}} \approx 30.4\,\mathrm{s}$, while even a 23-order-of-magnitude leap down to the Planck scale ($\delta_0 = 10^{-35}\,\mathrm{rad}$) extends predictability only to $\approx 88.6\,\mathrm{s}$.
+  \item \emph{KAM Non-Ergodicity Caveat}: Although individual trajectories die beyond $t_{\mathrm{pred}}$, ensemble distributions remain computable via Monte Carlo sampling with $O(N^{-1/2})$ statistical error under Liouville flow. Nevertheless, a dissipationless double pendulum is a Hamiltonian system with a \emph{mixed} phase space containing Kolmogorov--Arnold--Moser (KAM) invariant tori embedded inside the chaotic sea; it is \emph{not} ergodic over the entire constant-energy surface. Birkhoff's ergodic theorem guarantees time averages almost everywhere for invariant measures, whereas convergence of an ensemble density to the uniform microcanonical measure is a \LayerB{} modeling hypothesis restricted to a single mixing chaotic component.
+  \item \emph{Operational Ensemble Forecasting Historical Note}: Operational meteorological ensemble prediction at the European Centre for Medium-Range Weather Forecasts (ECMWF) began in December 1992 with \textbf{33} ensemble members and was upgraded in December 1996 to \textbf{51} members, replacing single-mean trajectories (which can pass harmlessly between two cities while bimodal storm branches strike both) with multimodal probability clouds.
+\end{enumerate}
+\end{remark}
+
+Beyond chaos, microscopic states face Heisenberg uncertainty ($\Delta x \cdot \Delta p \ge \hbar/2$) and measurement back-action, while socioeconomic and AI systems experience reflexive coupling (forecasts alter the underlying distribution) and non-ergodic path dependence. Operationally, probability density evolution is therefore irreducible; whether probability constitutes ultimate metaphysical ontology remains an explicit \LayerC{} interpretive choice.
+
+\subsection{Probability Cloud Quadruple and Effective Boundary Contraction}
+
+On a Kolmogorov probability space $(\Omega, \mathcal{F}, P)$~\cite{Kolmogorov1933}, any identifiable entity $E$ is represented by its induced sub-probability distribution $\rho_E(x,t)$ on $\Omega_E \subseteq \R^n$, summarized at low order by the \textbf{Probability Cloud Quadruple}
+\[
+  \mathcal{C}(t) = \bigl(\mu(t),\, \Sigma(t),\, S(t),\, \tau\bigr),
+\]
+comprising mean vector $\mu(t) = \E_{\rho_t}[X]$, positive semi-definite covariance $\Sigma(t) = \E_{\rho_t}[(X-\mu)(X-\mu)^\top] \succeq 0$, topological support $S(t) = \overline{\{x \in \Omega_E \mid \rho(x,t) > 0\}}$, and relaxation timescale $\tau > 0$ (microscopically $\gamma_1^{-1}$, the inverse spectral gap). Reachable radii are defined by $R(t) := \sup_{x \in S_\varepsilon(t)} \|x - \mu(t)\|_2$ and $R_{\mathrm{rms}}(t) := \sqrt{\Tr(\Sigma(t))}$.
+
+Entity boundaries are not impenetrable hard shells, but resolution-dependent density level sets. On a finite state space $\alpha$, let $\FinDist(\alpha)$ denote distributions $p:\alpha \to \R$ satisfying $p(x) \ge 0$ and $\sum_{x\in\alpha} p(x) = 1$. For threshold $\varepsilon > 0$, define the \emph{effective support} $S_\varepsilon(p) := \{x \in \alpha \mid p(x) \ge \varepsilon\}$ and effective boundary $\partial S_\varepsilon$.
+
+\begin{theorem}[Effective Boundary Monotonicity and Tail Cap; \LayerA, \leanid{ProbabilityCloudStrict.Ch1.effective_boundary_monotone_and_tail_bound}]
+\label{thm:effective-boundary}
+For any $p \in \FinDist(\alpha)$ and thresholds $\varepsilon_1 \le \varepsilon_2$:
+\begin{enumerate}
+  \item \emph{Antitone support inclusion}: $S_{\varepsilon_2}(p) \subseteq S_{\varepsilon_1}(p)$ (tighter resolution thresholds contract the effective support);
+  \item \emph{Tail mass bound}: $\sum_{x \notin S_{\varepsilon_1}(p)} p(x) \le \varepsilon_1 \cdot \bigl|S_{\varepsilon_1}(p)^c\bigr|$, with \emph{strict inequality} ($<$) whenever the exterior tail complement $S_{\varepsilon_1}(p)^c$ is non-empty, since every $x \in S_{\varepsilon_1}(p)^c$ satisfies $p(x) < \varepsilon_1$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Information-Theoretic Foundations: Gibbs Inequality and Maximum Entropy}
+
+On $\FinDist(\alpha)$, define Shannon entropy~\cite{Shannon1948} $H(p) := -\sum_{x\in\alpha} p(x)\ln p(x)$ (with $0\ln 0 := 0$) and Kullback--Leibler divergence $\DKL(p \| q) := \sum_{x\in\alpha} p(x)\ln\frac{p(x)}{q(x)}$ whenever $p \ll q$ (i.e., $p(x) > 0 \implies q(x) > 0$). Directly from the elementary tangent inequality $\ln u \le u - 1$ for $u > 0$ (equality iff $u=1$), we obtain the information-theoretic foundation of the entire framework:
+
+\begin{theorem}[Entropy Non-Negativity, Gibbs Inequality, and Maximum Entropy; \LayerA, \leanid{ProbabilityCloudStrict.Ch1.FinDist.shannonEntropy_nonneg}, \leanid{ProbabilityCloudStrict.Ch1.FinDist.gibbs_inequality}, \leanid{ProbabilityCloudStrict.Ch1.FinDist.gibbs_eq_zero_iff}, \leanid{ProbabilityCloudStrict.Ch1.FinDist.shannonEntropy_le_log_card}]
+\label{thm:gibbs-maxent}
+Let $p, q \in \FinDist(\alpha)$ on a finite nonempty set $\alpha$.
+\begin{enumerate}
+  \item $H(p) \ge 0$;
+  \item If $p \ll q$, then $\DKL(p \| q) \ge 0$, and $\DKL(p \| q) = 0 \iff p = q$;
+  \item $H(p) \le \ln |\alpha|$, obtained directly from $\DKL(p \| u_\alpha) = \ln |\alpha| - H(p) \ge 0$ where $u_\alpha(x) = 1/|\alpha|$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{2-Wasserstein Optimal Transport Geometry}
+
+When two narrow probability clouds have disjoint supports, Euclidean $L^2$ distance saturates and $\DKL$ diverges to $+\infty$. To capture transport geometry faithfully, we equip the space $\mathcal{P}_2(\Omega)$ of finite-second-moment probability measures with the \textbf{2-Wasserstein metric}~\cite{Villani2009}:
+\[
+  \Wtwo(\mu, \nu) := \left(\inf_{\gamma \in \Gamma(\mu,\nu)} \int_{\Omega \times \Omega} \|x - y\|_2^2\, d\gamma(x,y)\right)^{1/2}.
+\]
+Two standard results (\LayerA{} classical mathematics, cited without re-formalization in Lean~4) anchor the continuum intuition:
+\begin{enumerate}
+  \item \emph{Gaussian Bures--Wasserstein Closed Form}: For $\mu = \mathcal{N}(\mu_1, \Sigma_1)$ and $\nu = \mathcal{N}(\mu_2, \Sigma_2)$,
+  \[
+    \Wtwo^2(\mu,\nu) = \|\mu_1 - \mu_2\|_2^2 + \Tr\!\Bigl(\Sigma_1 + \Sigma_2 - 2(\Sigma_1^{1/2}\Sigma_2\Sigma_1^{1/2})^{1/2}\Bigr),
+  \]
+  which reduces isometrically to Euclidean distance $\|\mu_1-\mu_2\|_2$ when $\Sigma_1 = \Sigma_2$, embedding classical point space as the zero-variance submanifold.
+  \item \emph{Benamou--Brenier Fluid Equivalence and Formal Riemannian Structure}: Static optimal transport equals minimal kinetic action $\int_0^1\int_\Omega \rho_t \|v_t\|_2^2\,dx\,dt$ along $\partial_t\rho_t + \nabla\cdot(\rho_t v_t) = 0$~\cite{BenamouBrenier2000}. In Otto's calculus~\cite{Otto2001}, $(\mathcal{P}_2(\Omega), \Wtwo)$ carries a \emph{formal} infinite-dimensional Riemannian structure (positive-definite, hence not pseudo-Riemannian; rigorized as metric-space gradient flows in~\cite{AmbrosioGigliSavare2008}).
+\end{enumerate}
+
+% ============================================================================
+\section{The Stratified ``3+2'' Axiomatic Architecture}
+\label{sec:axioms}
+% ============================================================================
+
+Earlier drafts placed five axioms side by side on a single flat layer. Formal independence auditing exposed a deep structural flaw in that flat design: ``selection as collapse'' overlapped with ``stability as attractor,'' while ``intelligence as chain length'' mixed objective physical cascades with agential metrics. The root cause was \emph{subject--object conflation}: stones, stars, and supercooled droplets do not ``choose'' or possess ``intelligence,'' yet objective nature unquestionably exhibits probabilistic dissipation, metastable basins, and resonant coupling. Version \texttt{v1.0.0} executes an Occamian stratification into \textbf{Layer~0} (three purely objective, strictly independent cosmic meta-axioms) and \textbf{Layer~1} (two agential laws conditionally derived after crossing a structural phase gate).
+
+\subsection{Layer~0: Three Purely Objective Cosmic Meta-Axioms (M1, M2, M3)}
+
+\begin{axiomdef}[M1 --- The World Is Probabilistic]
+Underlying physical reality is described by probability distributions (or density operators) evolving on a free-energy landscape. Microscopic sub-threshold dynamics may remain coherent and reversible, whereas coarse-grained macroscopic evolution flows down free-energy gradients, locks irreversible objective classical records without conscious observers, and anchors the macroscopic arrow of time by non-decreasing total entropy ($\Delta S_{\mathrm{tot}} \ge 0$).
+\end{axiomdef}
+
+\begin{axiomdef}[M2 --- Stability Is an Attractor]
+The evolutionary potential landscape admits multiple locally stable metastable attractors $A_k$ with basins of attraction $\mathcal{B}(A_k)$ satisfying dynamical invariance ($T_t(A_k) = A_k$) and neighborhood contraction ($\lim_{t\to\infty}\Wtwo(T_t\rho_0, A_k) = 0$). Distinct basins are separated by strictly positive saddle barriers ($\Delta V > 0$): sub-barrier perturbations relax elastically back into the original basin, whereas super-barrier excursions transition irreversibly into neighboring basins.
+\end{axiomdef}
+
+\begin{axiomdef}[M3 --- Perturbation Is Resonance]
+Evolutionary subsystems are not isolated islands: subsystems possess characteristic eigenfrequencies $\omega_0 > 0$ and damping rates $\gamma > 0$, and couple ubiquitously with non-zero statistical mutual information $I(A;B) = \DKL(\rho_{AB}\|\rho_A \otimes \rho_B) \ge 0$. In the spectral domain, forced damped coupling obeys the Lorentzian resonance response
+\[
+  R(\omega) = \frac{F_0^2}{(\omega_0^2 - \omega^2)^2 + 4\gamma^2\omega^2},
+\]
+enabling weak frequency-matched perturbations to amplify and rupture M2 saddle barriers.
+\end{axiomdef}
+
+Without introducing any separate ``threshold axiom,'' M1--M3 directly entail three foundational agentless corollaries (\LayerA):
+
+\begin{corollary}[R1 --- Metastable Barrier Dichotomy; \LayerA, \leanid{ProbabilityCloudStrict.RevisedAxioms.metastableV_hasDerivAt}, \leanid{ProbabilityCloudStrict.RevisedAxioms.R1_metastable_barrier_dichotomy}]
+\label{cor:R1}
+For the canonical cubic metastable potential $V(x) = \frac{1}{2}x^2 - \frac{1}{3}x^3$, the exact derivative is $V'(x) = x(1-x)$ and restoring force $F(x) = -x(1-x)$:
+\begin{enumerate}
+  \item \emph{Sub-critical restoration}: for all $0 < x < 1$, $F(x) < 0$, pulling perturbations back to $x=0$;
+  \item \emph{Exact barrier height}: at the saddle $x=1$, $\Delta V = V(1) - V(0) = \frac{1}{6} > 0$;
+  \item \emph{Super-critical escape}: for all $x > 1$, $F(x) = x(x-1) > 0$, driving irreversible slide away from $x=0$.
+\end{enumerate}
+\end{corollary}
+
+\begin{corollary}[R7 --- Closed Dissipation Must Freeze; \LayerA, \leanid{ProbabilityCloudStrict.RevisedAxioms.R7_closed_dissipation_must_freeze}]
+\label{cor:R7}
+Let $S$ be a finite state space equipped with a potential $V: S \to \R$ and a strictly dissipative transition map $f: S \to S$ satisfying $f(s) \neq s \implies V(f(s)) < V(s)$ (zero external free-energy input). Then from any initial state $s_0 \in S$, the orbit reaches a fixed point within at most $|S|$ steps and freezes permanently: $\exists k \le |S|,\; \forall n \ge k,\; f^{[n]}(s_0) = f^{[k]}(s_0)$.
+\end{corollary}
+
+\begin{remark}[Finiteness Boundary of R7]
+The proof is an immediate pigeonhole argument: if the first $|S|$ steps never repeat, strict potential descent $V(s_0) > V(s_1) > \cdots > V(s_{|S|})$ forces $|S|+1$ pairwise distinct states in $S$, a contradiction. Crucially, R7 does \emph{not} prove that the entire cosmos must be open (since cosmic state-space cardinality can vastly exceed steps elapsed within cosmic age, and closed Hamiltonian evolution is not strictly dissipative). Rather, R7 proves rigorously that finite-state dissipative subsystems operating over horizons exceeding $|S|$ (cells, organizations, markets) must remain open to non-equilibrium free-energy flux and barrier-breaking perturbations (M3) to avoid permanent dynamical freezing.
+\end{remark}
+
+\begin{corollary}[R2 --- Resonance Breaks Critical Thresholds; \LayerA, \leanid{ProbabilityCloudStrict.RevisedAxioms.R2_resonance_unique_global_peak}, \leanid{ProbabilityCloudStrict.RevisedAxioms.R2_resonance_breaks_critical_threshold}]
+\label{cor:R2}
+Completing the square in the Lorentzian denominator yields $(\omega_0^2 - \omega^2)^2 + 4\gamma^2\omega^2 = (\omega^2 - (\omega_0^2 - 2\gamma^2))^2 + 4\gamma^2(\omega_0^2 - \gamma^2)$. In the underdamped regime $0 < 2\gamma^2 < \omega_0^2$:
+\begin{enumerate}
+  \item $R(\omega)$ attains its unique strict global maximum at $\omega_{\mathrm{res}} = \sqrt{\omega_0^2 - 2\gamma^2}$ with peak $R_{\max} = \frac{F_0^2}{4\gamma^2(\omega_0^2 - \gamma^2)}$;
+  \item Because $\omega_0^4 - 4\gamma^2(\omega_0^2 - \gamma^2) = (\omega_0^2 - 2\gamma^2)^2 > 0$, for every barrier threshold $\theta_c > 0$ there exists a weak forcing amplitude $F_0 > 0$ whose static off-resonance response is absorbed ($R(0) < \theta_c$) while its same-amplitude resonant forcing strictly ruptures the threshold ($R(\omega_{\mathrm{res}}) > \theta_c$).
+\end{enumerate}
+\end{corollary}
+
+\subsection{Consistency, 3/3 Strict Pairwise Independence, and Agentless Cosmos Existence}
+
+By formalizing the abstract parameter signature $\mathsf{CosmicModel}$ capturing probabilistic entropy-ledger evolution (\texttt{hasProbLedger}), basin count and barrier height (\texttt{basinCount}, \texttt{barrierHeight}), inter-subsystem coupling and spectrum ($\kappa, \omega_0, \gamma$), and internal world-model presence (\texttt{hasInternalModel}), we establish model-theoretic consistency and complete 3/3 pairwise independence in Lean~4.
+
+Physically, the consistency witness $\mathfrak{M}^\ast$ corresponds to $N \ge 2$ coupled ($\kappa > 0$) underdamped Langevin double-well oscillators in a thermal bath ($T > 0$, $2\gamma_0^2 < \omega_0^2$):
+\[
+  dx_i = v_i\,dt, \qquad
+  dv_i = \bigl[-\gamma_0 v_i - V'(x_i) + \kappa\,c(x_{i-1}) + F_0\cos\omega t\bigr]\,dt + \sqrt{2\gamma_0 k_B T}\,dW_i,
+\]
+with parameters $(\mathsf{hasProbLedger}=\top,\; \mathsf{basinCount}=2,\; \Delta V = 1/6,\; \kappa = 1,\; \omega_0 = 2,\; \gamma = 1/2,\; \mathsf{hasInternalModel}=\bot)$. Three countermodels establish strict independence:
+\begin{itemize}
+  \item $\mathfrak{M}_{\neg 1}$: deterministic zero-bath dissipative coupled double-well ODE ($\mathsf{hasProbLedger}=\bot$; violates M1, satisfies M2 $\wedge$ M3);
+  \item $\mathfrak{M}_{\neg 2}$: thermal coupled single-well harmonic chain $V(x)=\frac{1}{2}\omega_0^2 x^2$ ($\mathsf{basinCount}=1, \Delta V=0$; violates M2, satisfies M1 $\wedge$ M3);
+  \item $\mathfrak{M}_{\neg 3}$: uncoupled ($\kappa=0$) overdamped ($\omega_0=1, \gamma=1$) thermal double wells (violates M3, satisfies M1 $\wedge$ M2).
+\end{itemize}
+
+\begin{theorem}[Consistency and 3/3 Strict Pairwise Independence of M1--M3; \LayerA, \leanid{ProbabilityCloudStrict.V80.M1_M2_M3_consistency_and_strict_independence}]
+\label{thm:M123-independence}
+Over $\mathsf{CosmicModel}$, there exist explicit models satisfying:
+\[
+  (\text{M1}\wedge\text{M2}\wedge\text{M3}), \quad
+  (\neg\text{M1}\wedge\text{M2}\wedge\text{M3}), \quad
+  (\text{M1}\wedge\neg\text{M2}\wedge\text{M3}), \quad
+  (\text{M1}\wedge\text{M2}\wedge\neg\text{M3}).
+\]
+Hence Layer~0 is logically consistent, non-redundant, and 3/3 strictly pairwise independent.
+\end{theorem}
+
+\begin{theorem}[Existence of an Agentless Cosmic Model; \LayerA, \leanid{ProbabilityCloudStrict.V80.cosmic_axioms_do_not_entail_agent}]
+\label{thm:agentless-cosmos}
+The consistency witness $\mathfrak{M}^\ast$ satisfies $\mathrm{M1}(\mathfrak{M}^\ast) \wedge \mathrm{M2}(\mathfrak{M}^\ast) \wedge \mathrm{M3}(\mathfrak{M}^\ast) \wedge \neg\mathfrak{M}^\ast.\mathsf{hasInternalModel}$. Consequently, the three objective cosmic axioms do not unconditionally entail the existence of life, agency, or intelligence.
+\end{theorem}
+
+\subsection{The Four-Stage Structural Agent Birth Phase Gate}
+\label{sec:agent-gate}
+
+Theorem~\ref{thm:agentless-cosmos} eliminates both vitalism (inserting agency as a mysterious cosmic axiom) and naive reductionism (claiming M1--M3 alone compel agency). Instead, agency emerges strictly through a \textbf{Four-Stage Structural Agent Birth Phase Gate} defined exclusively in objective dynamical terms (Table~\ref{tab:agent-gate}).
+
+\begin{table}[htbp]
+\centering
+\caption{Four-stage structural Agent Birth Phase Gate bridging Layer~0 objective axioms to Layer~1 agential laws.}
+\label{tab:agent-gate}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\bfseries}p{2.4cm}p{4.8cm}p{4.8cm}p{3.2cm}@{}}
+\toprule
+Stage & Objective Structural Gate & Emergent Dynamical Capacity & Active Law Layer \\
+\midrule
+Stage~0: Physical Entity & No self-maintaining boundary, no internal model (rocks, stars, double pendula, avalanches). & Passive attraction (M2), resonant forcing and physical cascades (M3), dissipative record locking (M1). & Layer~0 only (M1--M3) \\
+Stage~1: Proto-Life & \emph{Autopoietic closure gate}: semi-permeable Markov-blanket boundary maintaining non-equilibrium attractor $A_{\mathrm{alive}}$ above Eigen's threshold $\sigma q^L > 1$. & First endogenous normativity: persistence inside $\mathcal{B}(A_{\mathrm{alive}})$ vs.\ dissolution outside; information begins orchestrating $(M,E)$. & Pre-agential threshold (goal birth) \\
+Stage~2: Intelligent Agent ($K=1$) & \emph{Model \& closed-loop intervention gate} (\texttt{IntelligentAgent}): internal states carry $I(m;e) > 0$ about environment and expend free energy to perturb external saddles toward $A_{\mathrm{goal}}$. & Cognitive Bayesian collapse ($\Pi_B$) upon record readout; active saddle-leveraged \texttt{do}-interventions; quantifiable chain volume $L\ln b$ and control entropy $-\ln P(A)$. & \textbf{Layer~1 derived}: P1, P2 (Thms.~\ref{thm:gate-P1}--\ref{thm:gate-P2}) \\
+Stage~3: Free Agent ($K\ge 2$) \& Multi-Agent World & \emph{Second-order self-reference \& coupling gate}: embeds own first-order parameters and goal weights inside calibration/reweighting loops ($K\ge 2$) and couples with peers. & Demystified free will: internal meta-reweighting $\pi_\gamma(a^*) > p(a^*)$ (Thm.~\ref{thm:free-agent-reweight}); self-calibration ($0<\alpha<2$); multi-agent synergy $\eta$ and civilization (T5). & Free-agent \& civilization layer ($\to$ Book~III) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The epistemic demarcation across this gate is strict: (i) \emph{Conditional derivation is \LayerA}: once a subsystem instantiates the Stage~2/3 structure, all quantitative laws of P1, P2, and $K \ge 2$ reweighting follow deductively from M1--M3; (ii) \emph{Cosmic instantiation is \LayerB}: the empirical fact that our universe possessed sustained free-energy gradients and combinatorial complexity sufficient to cross the gate is a physical boundary condition, not a theorem of M1--M3; and (iii) \emph{Subjective qualia belong to \LayerC}: why a Stage~3 agent experiences first-person phenomenal consciousness is not deducible from dynamical equations.
+
+\subsection{Layer~1: Conditionally Derived Agential Laws (P1, P2) and Free-Agent Reweighting}
+
+\begin{lawdef}[P1 --- Selection Is Collapse (Conditionally Derived at Stage~2+)]
+For an agent crossing Stage~2, selection manifests dual collapse mechanics: (i) \emph{Cognitive collapse}: reading an objective classical record $B$ with $P(B)>0$ applies the Bayesian projection operator $\Pi_B: \FinDist(\alpha) \to \FinDist(\alpha)$,
+\[
+  (\Pi_B p)(x) = \begin{cases} p(x) / P(B), & x \in B, \\ 0, & x \notin B; \end{cases}
+\]
+and (ii) \emph{Active selection}: expending free energy via resonant perturbation (M3) near an external saddle (M2) steers environmental probability clouds into a target basin $A_{\mathrm{goal}}$.
+\end{lawdef}
+
+\begin{theorem}[Idempotence and Strict Irreversibility of Collapse; \LayerA, \leanid{ProbabilityCloudStrict.Ch1.collapse_idempotent}, \leanid{ProbabilityCloudStrict.Ch1.collapse_strictly_irreversible}]
+\label{thm:collapse-idempotent}
+For any $p \in \FinDist(\alpha)$ and $B \subseteq \alpha$ with $P(B) > 0$:
+\begin{enumerate}
+  \item $\Pi_B p \in \FinDist(\alpha)$ places unit mass on $B$, vanishes outside $B$, and is strictly idempotent: $\Pi_B(\Pi_B p) = \Pi_B p$;
+  \item $\Pi_B$ is strictly non-injective (mathematically irreversible): on a 3-state space, distinct priors $p_1 = (\frac{1}{2}, \frac{1}{2}, 0) \neq p_2 = (\frac{1}{2}, 0, \frac{1}{2})$ both map under $\Pi_{\{0\}}$ to $(1, 0, 0)$, precluding any inverse operator $\Pi_B^{-1}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Observation Reduces Expected Variance; \LayerA, \leanid{ProbabilityCloudStrict.Ch1.law_of_total_expectation}, \leanid{ProbabilityCloudStrict.Ch1.law_of_total_variance}, \leanid{ProbabilityCloudStrict.Ch1.expected_cond_variance_le_variance}]
+\label{thm:total-variance}
+For any finite joint distribution $P \in \FinDist(\alpha \times \beta)$ and real observable $X$ on $\alpha$,
+\[
+  \E\bigl[\E[X \mid Y]\bigr] = \E[X], \qquad
+  \Var(X) = \E\bigl[\Var(X \mid Y)\bigr] + \Var\bigl(\E[X \mid Y]\bigr),
+\]
+whence every observation satisfies $\E[\Var(X \mid Y)] \le \Var(X)$.
+\end{theorem}
+
+\begin{theorem}[Gaussian Schur Contraction and Kalman Entropy Drop; \LayerA, \leanid{ProbabilityCloudStrict.Ch1.schur_complement_loewner_contraction}, \leanid{ProbabilityCloudStrict.Ch1.kalman_projection_strict_entropy_drop}]
+\label{thm:kalman-entropy}
+For a partitioned Gaussian vector $(X_A, X_B)^\top \sim \mathcal{N}(\mu, \Sigma)$, conditioning yields the Schur complement $\Sigma_{A|B} = \Sigma_{AA} - \Sigma_{AB}\Sigma_{BB}^{-1}\Sigma_{AB}^\top \preceq \Sigma_{AA}$ in the Loewner positive-semidefinite order. For any scalar noisy linear observation $y = c x + \varepsilon$ ($c \neq 0$, $\sigma^2 > 0$, $R_{\mathrm{obs}} > 0$), the Kalman posterior variance $\sigma_{\mathrm{post}}^2 = \frac{\sigma^2 R_{\mathrm{obs}}}{c^2\sigma^2 + R_{\mathrm{obs}}}$ satisfies $0 < \sigma_{\mathrm{post}}^2 < \sigma^2$, causing a strictly negative differential entropy shift $\Delta h = \frac{1}{2}\ln(\sigma_{\mathrm{post}}^2/\sigma^2) < 0$.
+\end{theorem}
+
+\begin{theorem}[Agent Gate Conditionally Derives P1; \LayerA, \leanid{ProbabilityCloudStrict.V80.agent_gate_derives_P1_selection_collapse}]
+\label{thm:gate-P1}
+For any subsystem instantiating the Stage~2 structure $\mathsf{IntelligentAgent}(\alpha)$ with prior $p$, non-null record $B$, and proper target basin $A_{\mathrm{goal}}$ ($0 < P(A_{\mathrm{goal}}) < 1$):
+\begin{enumerate}
+  \item Record-induced belief collapse $\Pi_B$ is idempotent with exact KL gain $\DKL(\Pi_B p \| p) = -\ln P(B)$;
+  \item Steering the environment into $A_{\mathrm{goal}}$ requires strictly positive control entropy $\DKL(\Pi_{A_{\mathrm{goal}}} p \| p) = -\ln P(A_{\mathrm{goal}}) > 0$;
+  \item Near the canonical saddle $x = 1 - \delta$ ($\delta \in (0,1)$), the residual switching barrier vanishes quadratically: $0 < \Delta V(\delta) < \delta^2/2$.
+\end{enumerate}
+\end{theorem}
+
+Note how stratification dissolves an apparent tension: physical record formation at Layer~0 (M1+M2) requires crossing a finite barrier $\Delta V > 0$, whereas Layer~1 belief updating (Theorems~\ref{thm:collapse-idempotent}--\ref{thm:kalman-entropy}) operates \emph{after} a record is locked and exhibits no secondary threshold. Moreover, mathematical non-injectivity (Theorem~\ref{thm:collapse-idempotent}) connects to thermodynamic irreversibility via the explicit physical premise of Landauer's principle (MIC-4).
+
+\begin{lawdef}[P2 --- Intelligence Is Chain Length / Effective Chain Volume and Control Cost]
+For a Stage~2+ agent, intelligence is quantified by a two-dimensional Pareto profile $\mathbf{I} = (V_{\mathrm{pred}}, C_{\mathrm{ctrl}})$: predictive \emph{effective chain volume} $V_{\mathrm{pred}} = L_{\mathrm{intel}}\ln b$ (where $b$ is effective single-step branching and $L_{\mathrm{intel}}$ is reliable lookahead length; reducing to $L_{\mathrm{intel}}$ at fixed $b > 1$) and anti-entropic \emph{control information cost} $C_{\mathrm{ctrl}} = \DKL(\Pi_A p \| p) = -\ln P(A)$ realized upon successfully steering the environment into target basin $A$.
+\end{lawdef}
+
+\begin{theorem}[Agent Gate Conditionally Derives P2; \LayerA, \leanid{ProbabilityCloudStrict.V80.agent_gate_derives_P2_intelligence_metric}]
+\label{thm:gate-P2}
+For any $\mathsf{IntelligentAgent}(\alpha)$ with effective branching $b > 1$ and single-step forward-model error $\varepsilon_A > 0$:
+\begin{enumerate}
+  \item At fixed complexity $b > 1$, $L_1 \ln b < L_2 \ln b \iff L_1 < L_2$ (recovering ``intelligence as chain length'');
+  \item Any branching tree of depth $L_{\mathrm{branch}} \ge 1$ strictly dominates any deterministic single-line domino chain ($b=1$) of arbitrary length $L_{\mathrm{single}}$;
+  \item Strictly smaller single-step error ($\varepsilon_A < \varepsilon_B$) yields strictly longer reliable horizon $L^*(\varepsilon_A) > L^*(\varepsilon_B)$;
+  \item Narrower target basins ($P(A_{\mathrm{goal}}) < P(A_{\mathrm{wide}})$) strictly require greater control information: $\DKL(\Pi_{A_{\mathrm{wide}}} p \| p) < \DKL(\Pi_{A_{\mathrm{goal}}} p \| p)$.
+\end{enumerate}
+\end{theorem}
+
+Crossing Stage~3 introduces second-order self-reference ($K \ge 2$) and meta-level goal reweighting, providing a mathematically demystified formalization of free agency entirely within M1:
+
+\begin{theorem}[Free-Agent $K \ge 2$ Second-Order Directional Reweighting; \LayerA, \leanid{ProbabilityCloudStrict.V80.free_agent_K2_reweighting_strict_gain}]
+\label{thm:free-agent-reweight}
+Let a Stage~3 free agent possess an externally grounded calibration update $\theta_2 = \theta_1 - \alpha(\theta_1 - \theta^*)$ (for $\theta_1 \neq \theta^*$) and a meta-level soft-max reweighting operator on action prior $p \in \FinDist(\alpha)$ with goal potential $\Delta U:\alpha \to \R$ and bias strength $\gamma > 0$:
+\[
+  \pi_\gamma(a) := \frac{p(a)\,e^{\gamma \Delta U(a)}}{\sum_{a'\in\alpha} p(a')\,e^{\gamma \Delta U(a')}}.
+\]
+Then:
+\begin{enumerate}
+  \item Calibration strictly lowers squared estimation risk, $(\theta_2 - \theta^*)^2 < (\theta_1 - \theta^*)^2$, if and only if $0 < \alpha < 2$;
+  \item For any non-degenerate choice fork containing a goal-optimal action $a^*$ and a strictly suboptimal action $a_0$ with positive priors $p(a^*) > 0$, $p(a_0) > 0$, $\forall a,\; \Delta U(a) \le \Delta U(a^*)$, and $\Delta U(a_0) < \Delta U(a^*)$, any positive meta-bias $\gamma > 0$ strictly elevates the posterior probability of selecting the target branch:
+  \[
+    \pi_\gamma(a^*) > p(a^*).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) follows from $(\theta_2 - \theta^*)^2 - (\theta_1 - \theta^*)^2 = \alpha(\alpha - 2)(\theta_1 - \theta^*)^2 < 0 \iff 0 < \alpha < 2$. For~(2), since $\gamma > 0$ and $\Delta U(a) \le \Delta U(a^*)$ everywhere with strict inequality at $a_0$ where $p(a_0) > 0$, the normalizing partition sum satisfies
+\[
+  Z_\gamma = \sum_{x \in \alpha} p(x) e^{\gamma \Delta U(x)} < \sum_{x \in \alpha} p(x) e^{\gamma \Delta U(a^*)} = e^{\gamma \Delta U(a^*)},
+\]
+and dividing $p(a^*) e^{\gamma \Delta U(a^*)}$ by $Z_\gamma$ yields $\pi_\gamma(a^*) > p(a^*)$.
+\end{proof}
+
+\subsection{Generalized Fokker--Planck H-Theorem, $k$-Step Landauer Bounds, and OU Analytical Cycle}
+
+Between discrete collapse events, continuous evolution of $X_t \in \R^n$ under the It\^o SDE $dX_t = b(X_t,t)\,dt + G(X_t,t)\,dW_t$ (with diffusion tensor $D = \frac{1}{2}GG^\top \succeq 0$) induces the Fokker--Planck master equation $\partial_t \rho = -\nabla\cdot(b\rho) + \sum_{i,j}\partial_{x_i x_j}(D_{ij}\rho)$. When $b = -\nabla V$ and $D = \beta^{-1}I$ under standard regularity hypotheses (local Lipschitz/linear growth of $b,G$, smooth decaying $\rho_t > 0$, finite second moment and entropy), the Jordan--Kinderlehrer--Otto (JKO) variational scheme~\cite{JKO1998} proves that Fokker--Planck flow is the steepest $\Wtwo$-gradient flow of the free energy $F[\rho] = \int V\rho\,dx - \beta^{-1}S(\rho)$.
+
+To avoid any unproved external axioms, we formalize the exact discrete-state Fokker--Planck / continuous-time Markov H-theorem from first principles:
+
+\begin{theorem}[Discrete Fokker--Planck Generalized H-Theorem and Diffusion Arrow of Time; \LayerA, \leanid{ProbabilityCloudStrict.Ch1.discrete_fokker_planck_H_theorem}, \leanid{ProbabilityCloudStrict.Ch1.pure_diffusion_shannon_entropy_arrow}]
+\label{thm:H-theorem}
+Consider $\dot{p}_i = \sum_j W_{ij} p_j$ on a finite state space with off-diagonal transition rates $W_{ij} \ge 0$ ($i\neq j$), column conservation $\sum_i W_{ij} = 0$, strictly positive distribution $p_i > 0$, and detailed balance $W_{ij}\pi_j = W_{ji}\pi_i$ relative to a positive stationary distribution $\pi_i > 0$. Defining relative-entropy free energy $F(p) = \sum_i p_i \ln(p_i/\pi_i)$, we have:
+\begin{enumerate}
+  \item \emph{Probability conservation}: $\sum_i \dot{p}_i = 0$;
+  \item \emph{Free-energy monotonicity}:
+  \[
+    \frac{dF}{dt} = -\frac{1}{2}\sum_{i,j} W_{ij}\pi_j \left(\frac{p_j}{\pi_j} - \frac{p_i}{\pi_i}\right)\!\left(\ln\frac{p_j}{\pi_j} - \ln\frac{p_i}{\pi_i}\right) \le 0,
+  \]
+  since $(a-b)(\ln a - \ln b) \ge 0$ for all $a, b > 0$;
+  \item \emph{Pure symmetric diffusion arrow}: when $W_{ij} = W_{ji}$ (flat potential, uniform equilibrium), Shannon entropy is strictly non-decreasing: $\frac{dS}{dt} \ge 0$.
+\end{enumerate}
+\end{theorem}
+
+This yields our \textbf{Dual Unification of the Arrow of Time}: continuous diffusion (M1, Theorem~\ref{thm:H-theorem}) defines the macroscopic irreversible \emph{flow} ($\dot{S} \ge 0$), while discrete objective record locking and agential collapse (P1) carve local low-entropy \emph{nodes} ($\Delta S_{\mathrm{sys}} < 0$) paid for by environmental heat dissipation under Landauer's principle~\cite{Landauer1961}. Our \texttt{V90} closure module formally seals the multi-step thermodynamic ledger:
+
+\begin{theorem}[$k$-Step Landauer Erasure Lower Bound; \LayerA, \leanid{ProbabilityCloudStrict.V90.landauer_k_step_erasure_lower_bound}]
+\label{thm:landauer-kstep}
+Suppose an open system undergoes $k \in \N$ sequential Bayesian pruning/collapse steps with surviving prior masses $p_i \in (0, 1]$, thermal energy scale $k_B T > 0$, and step heat dissipation $q_i \ge -k_B T \ln p_i$ for each $i \in \{1,\dots,k\}$. Then total dissipated heat satisfies:
+\begin{enumerate}
+  \item $0 \le -k_B T \ln\!\bigl(\prod_{i=1}^k p_i\bigr) \le \sum_{i=1}^k q_i$;
+  \item Whenever at least one step performs non-trivial pruning ($\exists i_0,\; p_{i_0} < 1$), total dissipation is strictly positive: $\sum_{i=1}^k q_i > 0$.
+\end{enumerate}
+\end{theorem}
+
+Finally, an exact Ornstein--Uhlenbeck (OU) analytical cycle demonstrates the interplay of continuous entropic expansion and discrete Kalman contraction:
+
+\begin{theorem}[Exact Ornstein--Uhlenbeck Analytical Cycle; \LayerA, \leanid{ProbabilityCloudStrict.Ch1.ornstein_uhlenbeck_exact_dynamics}]
+\label{thm:ou-cycle}
+For $\partial_t \rho = \partial_x(\kappa x \rho) + D\,\partial_{xx}\rho$ ($\kappa > 0, D > 0$) initialized at $\mathcal{N}(\mu_0, v_0)$, the functions $\mu(t) = \mu_0 e^{-\kappa t}$ and $v(t) = v_0 e^{-2\kappa t} + \frac{D}{\kappa}(1 - e^{-2\kappa t})$ satisfy $\mu'(t) = -\kappa\mu(t)$, $v'(t) = -2\kappa v(t) + 2D$, $v(t) > 0$ for all $t \ge 0$, and $\lim_{t\to\infty} v(t) = D/\kappa$. Whenever $v_0 < D/\kappa$, $v'(t) > 0$ everywhere, so Gaussian differential entropy $S(t) = \frac{1}{2}\ln(2\pi e v(t))$ increases strictly.
+\end{theorem}
+
+Evaluating Theorem~\ref{thm:ou-cycle} at $\kappa = 0.5\,\mathrm{s}^{-1}$, $D = 1.0\,\mathrm{m}^2/\mathrm{s}$, $\mu(0) = 4.0$, and $v(0) = 0.25$ over one relaxation constant $t = \tau = 2\,\mathrm{s}$ yields $\mu(2) \approx 1.4715$, $v(2) \approx 1.7632$, expansion of the $95\%$ highest-density effective boundary radius $R_{0.95}(t) = 1.96\sqrt{v(t)}$ from $0.98$ to $2.60$, and net entropy gain $\Delta S \approx +0.9767\,\mathrm{nats}$. Applying a Kalman observation ($R_{\mathrm{obs}} = 0.20$, $y = 2.0$, gain $K = v/(v+R_{\mathrm{obs}}) \approx 0.898$) at $t = 2^+\,\mathrm{s}$ contracts variance to $v_{\mathrm{post}} \approx 0.17962$ ($\mu_{\mathrm{post}} \approx 1.94616$), dropping local entropy by $\Delta S_{\mathrm{post}} \approx -1.1420\,\mathrm{nats}$, balanced by at least $+1.1420\,\mathrm{nats}$ of Landauer environmental entropy production.
+
+% ============================================================================
+\section{Non-Equilibrium Dynamics, Chain Intelligence, and Multi-Agent Synergy}
+\label{sec:dynamics-synergy}
+% ============================================================================
+
+\subsection{The Five-Phase Evolutionary Cycle and Pruning Duality}
+
+Open non-equilibrium systems avoid both thermal heat death (unbounded diffusion) and static ossification (zero-variance freezing, Corollary~\ref{cor:R7}) through a recursive five-phase spiral ascending into higher-dimensional state spaces $\Omega^{(d+1)}$:
+\[
+  \text{Diffusion (M1)} \xrightarrow{\text{Lock / P1}} \text{Collapse} \xrightarrow{I \ge I_c,\;\text{M3}} \text{Resonance} \xrightarrow{\text{M2}} \text{Attractor} \xrightarrow{\text{R1 / R6}} \text{Breakthrough} \longrightarrow \Omega^{(d+1)}.
+\]
+Phenomenologically (\LayerB/\LayerC), stalling at each transition yields five characteristic evolutionary pathologies: \emph{perpetual diffusion} (failure to apply projection $\Pi_B$), \emph{premature convergence} (collapsing $\Sigma \to 0$ on noisy early samples), \emph{ineffective friction} (high interaction volume with $I < I_c$ and frequency mismatch), \emph{order-ossification trap} (locking $\sigma^2 \to 0$ inside an aging basin), and \emph{premature cliff-jumping} (forcing breakthrough before attractor density reaches $\rho_{\mathrm{crit}}$).
+
+A crucial mathematical subtlety governs the Collapse phase whenever an agent rules out a falsified region carrying prior mass $p_f \in (0, 1)$, conditioning on the surviving set $B$ with $P(B) = 1 - p_f$. Under a \emph{uniform} prior, posterior Shannon entropy drops by exactly $-\ln(1 - p_f)$ (Section~\ref{sec:failure-exploration}). Under \emph{non-uniform} priors, however, pruning can strictly \emph{increase} Shannon entropy even though Kullback--Leibler information gain remains strictly positive and exact.
+
+\begin{counterexample}[Non-Uniform Pruning Entropy Increase vs.\ Exact KL Conservation; \LayerA, \leanid{ProbabilityCloudStrict.V72.nonuniform_pruning_entropy_increase_counterexample}]
+\label{cex:nonuniform-pruning}
+Let $p = (\frac{9}{10}, \frac{1}{20}, \frac{1}{20}) \in \FinDist(\{0,1,2\})$, and falsify hypothesis~$0$ (mass $p_f = 9/10$) by collapsing onto $B = \{1,2\}$. The posterior is $\Pi_B p = (0, \frac{1}{2}, \frac{1}{2})$. Then:
+\begin{enumerate}
+  \item Shannon entropy \emph{strictly increases}: $H(p) \approx 0.3944\,\mathrm{nats} < \ln 2 \approx 0.6931\,\mathrm{nats} = H(\Pi_B p)$, verified algebraically in Lean~4 from $2^{10}\cdot(9/10)^9\cdot(1/20) > 1$;
+  \item KL information gain remains exact and strictly positive: $\DKL(\Pi_B p \| p) = -\ln(1 - 9/10) = \ln 10 \approx 2.3026\,\mathrm{nats} > 0$.
+\end{enumerate}
+Hence, across general non-uniform priors, the information value of pruning must be quantified by KL gain $\DKL(\Pi_B p \| p) = -\ln(1 - p_f)$ rather than raw Shannon entropy difference.
+\end{counterexample}
+
+\subsection{Objective Physical Cascades vs.\ Agential Chain Intelligence}
+
+A core test of the 3+2 architecture is distinguishing lifeless physical cascades (Layer~0) from genuine predictive and control intelligence (Layer~1).
+
+\begin{corollary}[R3 --- Domino Cascade Extinction vs.\ Sustained Propagation; \LayerA, \leanid{ProbabilityCloudStrict.RevisedAxioms.R3_domino_cascade_extinction_vs_sustained}]
+\label{cor:R3}
+Let a chain of coupled metastable nodes receive initial trigger $u_0 \ge \theta_c > 0$.
+\begin{enumerate}
+  \item \emph{Passive decay (extinction)}: If no local potential energy is released and each transfer attenuates by $0 < g < 1$ ($u_n = u_0 g^n$), then $u_n < \theta_c \iff n > \frac{\ln(\theta_c/u_0)}{\ln g}$ and $\lim_{n\to\infty} u_n = 0$;
+  \item \emph{Regenerative cascade (sustained)}: If each triggered node releases stored energy $E_{\mathrm{rel}}$ with M3 coupling transfer efficiency $\eta_{\mathrm{tr}}$ satisfying $\eta_{\mathrm{tr}} E_{\mathrm{rel}} \ge \theta_c$, then $u_n \ge \theta_c$ persists for every $n \in \N$.
+\end{enumerate}
+\end{corollary}
+
+Corollary~\ref{cor:R3} belongs purely to Layer~0 (explaining avalanches, neural action potentials, nuclear chain reactions, and bank runs without invoking agency). When a Stage~2 agent models an environment with exponential divergence $r = e^{\lambda \Delta t} > 1$ and single-step modeling residual $\varepsilon > 0$ ($e_{k+1} \le r e_k + \varepsilon$), predictive chain reliability obeys three sharp bounds:
+
+\begin{theorem}[Probability Chain Error Bound, Reliable Horizon, and Process Verification; \LayerA, \leanid{ProbabilityCloudStrict.Ch2.probability_chain_error_bound}, \leanid{ProbabilityCloudStrict.Ch2.max_reliable_chain_length_scaling}, \leanid{ProbabilityCloudStrict.Ch2.process_verification_prevents_blowup}]
+\label{thm:chain-error}
+For any $r = e^{\lambda\Delta t} > 1$ ($\lambda,\Delta t > 0$), initial error $e_0 \ge 0$, and step error $\varepsilon > 0$:
+\begin{enumerate}
+  \item $e_n \le r^n e_0 + \varepsilon \dfrac{r^n - 1}{r - 1}$ for all $n \in \N$;
+  \item When $e_0 = 0$, the error envelope stays within tolerance $\varepsilon_{\mathrm{tol}} > 0$ if and only if
+  \[
+    n \le L^*(\varepsilon) := \frac{1}{\lambda\Delta t}\ln\!\left(1 + \frac{\varepsilon_{\mathrm{tol}}(e^{\lambda\Delta t}-1)}{\varepsilon}\right);
+  \]
+  \item \emph{Process verification prevents exponential blowup}: If an external reality check resets error to $\le e_{\mathrm{reset}}$ every $m \ge 1$ steps, then for \emph{all} $n \in \N$, error remains uniformly bounded by $e_n \le r^m e_{\mathrm{reset}} + \varepsilon \frac{r^m - 1}{r - 1}$.
+\end{enumerate}
+\end{theorem}
+
+Moreover, any unrefreshed Markov propagation chain faces an absolute information-theoretic ceiling directly from M1 and Gibbs' inequality:
+
+\begin{corollary}[R4 --- Markov Data Processing Inequality; \LayerA, \leanid{ProbabilityCloudStrict.RevisedAxioms.R4_markov_data_processing_inequality}]
+\label{cor:R4}
+For any finite-state Markov chain $X \to Y \to Z$, mutual information is non-increasing along the chain:
+\[
+  I(X; Z) \le I(X; Y).
+\]
+\end{corollary}
+
+\begin{proof}[Proof sketch]
+Construct the conditionally independent reference distribution $Q(x,y,z) = P_{XZ}(x,z)P_{YZ}(y,z)/P_Z(z)$. By Gibbs' inequality (Theorem~\ref{thm:gibbs-maxent}), $\DKL(P_{XYZ} \| Q) \ge 0$ gives $H(X,Z) + H(Y,Z) - H(Z) - H(X,Y,Z) \ge 0$. Applying the Markov factorization $H(X,Y,Z) - H(X,Y) = H(Y,Z) - H(Y)$ rearranges immediately to $I(X;Z) \le I(X;Y)$.
+\end{proof}
+
+To compare heterogeneous forms of intelligence rigorously without falling into scalar oversimplifications, consider four benchmark tasks: (\textbf{L0}) predicting when the $10{,}000$-th domino falls along a single deterministic line; (\textbf{L1}) judging a Go position 20 moves ahead; (\textbf{L2}) forecasting urban decay under unlimited narcotics supply; and (\textbf{L3}) designing a strategic bridge whose placement triggers bidirectional cross-river economic growth. Raw step count absurdly ranks dominoes ($L=10{,}000$) 500 times above Go ($L=20$). Our derived laws R5, R8, R6, and Proposition~\ref{prop:pareto-intel} resolve this cleanly:
+
+\begin{corollary}[R5, R8, and R6 --- Chain Separation, Volume, Control Asymmetry, and Saddle Leverage; \LayerA, \leanid{ProbabilityCloudStrict.RevisedAxioms.R5_intelligence_order_and_physical_separation}, \leanid{ProbabilityCloudStrict.RevisedAxioms.R8_chain_volume_dominates_single_line}, \leanid{ProbabilityCloudStrict.RevisedAxioms.R8_control_information_exact_and_asymmetry}, \leanid{ProbabilityCloudStrict.RevisedAxioms.R6_critical_saddle_leverage}]
+\label{cor:R5-R8-R6}
+Define effective chain volume $V_{\mathrm{intel}}(L, b) := L \ln b = \ln(b^L)$ for effective branching $b \ge 1$.
+\begin{enumerate}
+  \item \emph{Physical Separation (R5)}: Strictly smaller modeling error yields strictly longer horizon $L^*(\varepsilon_A) > L^*(\varepsilon_B)$, while a pure physical cascade whose unmodeled step residual exceeds $\varepsilon_{\mathrm{tol}}$ has $L_{\mathrm{intel}} = 0$ regardless of physical step count $L_{\mathrm{phys}}$;
+  \item \emph{Effective Chain Volume (R8a)}: Any deterministic single line ($b=1$) has $V_{\mathrm{intel}}(L_{\mathrm{single}}, 1) = 0$; any branching tree with $b > 1, L \ge 1$ strictly dominates it; and at fixed $b > 1$, $V_{\mathrm{intel}}(L_1,b) < V_{\mathrm{intel}}(L_2,b) \iff L_1 < L_2$;
+  \item \emph{Control-Entropy Asymmetry (R8b)}: Steering prior $p$ into target basin $A$ incurs exact KL cost $\DKL(\Pi_A p \| p) = -\ln P(A)$; hence steering into a narrow prosperity basin ($0 < P(A_{\mathrm{prosper}}) < P(A_{\mathrm{decay}})$) strictly requires more control information than sliding into a broad decay basin: $-\ln P(A_{\mathrm{decay}}) < -\ln P(A_{\mathrm{prosper}})$;
+  \item \emph{Critical Saddle Leverage (R6)}: On $V(x) = \frac{1}{2}x^2 - \frac{1}{3}x^3$, crossing from the deep well $x=0$ costs $\Delta V = 1/6$, whereas acting at distance $\delta \in (0,1)$ from the saddle ($x = 1-\delta$) requires only
+  \[
+    \Delta V(\delta) = \frac{\delta^2(3 - 2\delta)}{6} \in \left(0, \frac{\delta^2}{2}\right), \qquad \lim_{\delta \to 0^+}\Delta V(\delta) = 0.
+  \]
+\end{enumerate}
+\end{corollary}
+
+\begin{proposition}[2D Pareto Non-Totality of Intelligence Profiles; \LayerA, \leanid{ProbabilityCloudStrict.V72.intelligence_profile_partial_order_not_total}]
+\label{prop:pareto-intel}
+Equip the two-dimensional intelligence profile vector $\mathbf{I} = (V_{\mathrm{pred}}, C_{\mathrm{ctrl}}) \in \R^2$ with the componentwise Pareto order $\mathbf{I}_1 \preceq \mathbf{I}_2 \iff V_1 \le V_2 \wedge C_1 \le C_2$. Then $\preceq$ is a reflexive, antisymmetric, transitive partial order, but is strictly \emph{not} a total order: the profiles $(1, 0)$ and $(0, 1)$ are mutually incomparable.
+\end{proposition}
+
+Thus L1 (Go, $b_{\mathrm{eff}} \sim 3\text{--}10$, $V \approx 46\,\mathrm{nats}$ at $b_{\mathrm{eff}}=10$, \LayerB{} estimate) strictly dominates L0 (dominoes, $V \approx 0$); L3 (strategic bridge, narrow basin) dominates L2 (town decay, wide basin) on control entropy under comparable branching; while pure prediction (L1) and open-world intervention (L3) are generally incomparable without introducing an external utility weighting (\LayerC).
+
+\subsection{Multi-Agent Synergy $\eta$, Differential Entropy Pathology, and Bhattacharyya Bounds}
+
+For $M \ge 1$ agents with joint distribution $P_{\mathrm{group}} \in \FinDist(\prod_{i=1}^M \Omega_i)$ and marginals $P_i$, total correlation equals $C_{\mathrm{tot}} = \sum_{i=1}^M H(P_i) - H(P_{\mathrm{group}})$. Rejecting an early inverted draft formula $H(P_{\mathrm{group}})/\sum H(P_i)$, we define \textbf{Normalized Multi-Agent Synergy} (whenever $\sum_{i=1}^M H(P_i) > 0$) by
+\[
+  \eta(P_{\mathrm{group}}) := 1 - \frac{H(P_{\mathrm{group}})}{\sum_{i=1}^M H(P_i)} = \frac{\DKL\!\bigl(P_{\mathrm{group}} \,\|\, \prod_{i=1}^M P_i\bigr)}{\sum_{i=1}^M H(P_i)}.
+\]
+
+\begin{theorem}[Multi-Agent Synergy Bounds and Exact Diagonal Attainment; \LayerA, \leanid{ProbabilityCloudStrict.Ch2.total_correlation_eq_klDiv}, \leanid{ProbabilityCloudStrict.Ch2.shannon_entropy_subadditive}, \leanid{ProbabilityCloudStrict.Ch2.joint_entropy_ge_marginal}, \leanid{ProbabilityCloudStrict.Ch2.normalized_synergy_eta_rigorous}, \leanid{ProbabilityCloudStrict.Ch2.equal_entropy_synergy_tight_bound}, \leanid{ProbabilityCloudStrict.V72.equal_entropy_synergy_attains_bound}]
+\label{thm:synergy-eta}
+For any finite $M$-agent product distribution $P_{\mathrm{group}}$ with $\sum_{i=1}^M H(P_i) > 0$:
+\begin{enumerate}
+  \item \emph{Total correlation identity}: $\sum_i H(P_i) - H(P_{\mathrm{group}}) = \DKL(P_{\mathrm{group}} \| \prod_i P_i)$;
+  \item \emph{Subadditivity and marginal dominance}: $\max_{1\le j \le M} H(P_j) \le H(P_{\mathrm{group}}) \le \sum_{i=1}^M H(P_i)$;
+  \item \emph{Range and independence criterion}: $0 \le \eta \le 1 - \frac{\max_j H(P_j)}{\sum_i H(P_i)} < 1$, and $\eta = 0 \iff P_{\mathrm{group}} = \prod_{i=1}^M P_i$;
+  \item \emph{Tight equal-entropy upper bound and constructive attainment}: If $H(P_i) = h > 0$ for all $i$, then
+  \[
+    \eta(P_{\mathrm{group}}) \le 1 - \frac{1}{M},
+  \]
+  and this bound is exact and attainable for every $M \ge 1$: on $\mathrm{Fin}\,M \to \mathrm{Bool}$, the phase-locked diagonal distribution $P_{\mathrm{diag}}$ assigning probability $\frac{1}{2}$ each to the all-\texttt{false} and all-\texttt{true} vectors yields $H(P_i) = \ln 2$ for every $i$, $H(P_{\mathrm{diag}}) = \ln 2$, and precisely $\eta(P_{\mathrm{diag}}) = 1 - \frac{1}{M}$.
+\end{enumerate}
+\end{theorem}
+
+For finite $M$, $\eta$ can never reach $1$: for $M=2$ (two symmetric agents with $H(P_A)=H(P_B)=1\,\mathrm{bit}$), perfect division of labor yields $H(P_{\mathrm{group}}) = 1\,\mathrm{bit}$ and $\eta = 0.5 = 1 - 1/2$, the absolute ceiling. Furthermore, naive substitution of continuous differential entropy into $\eta$ is mathematically invalid:
+
+\begin{counterexample}[Negative Continuous Gaussian Differential Entropy; \LayerA, \leanid{ProbabilityCloudStrict.Ch2.continuous_gaussian_differential_entropy_negative_counterexample}]
+\label{cex:neg-diff-entropy}
+For a 1D Gaussian $\mathcal{N}(\mu,\sigma^2)$, differential entropy $h(\sigma) = \frac{1}{2}\ln(2\pi e \sigma^2)$ is strictly negative whenever $0 < \sigma^2 < (2\pi e)^{-1}$. Substituting raw differential entropy into $\eta$ destroys the $[0,1]$ normalization; $\eta$ must always use discrete binned Shannon entropy or bounded divergence metrics.
+\end{counterexample}
+
+To measure pairwise distributional overlap across large civilizations without either the $c^M \to 0$ exponential dilution of $M$-fold products or negative differential entropy pathologies, we prove scale invariance of pairwise averaging and tight bounds for the discrete Bhattacharyya coefficient:
+
+\begin{theorem}[Scale-Invariant Pairwise Resonance and Bhattacharyya Overlap Bounds; \LayerA, \leanid{ProbabilityCloudStrict.Ch2.undiluted_pairwise_resonance_scale_invariant}, \leanid{ProbabilityCloudStrict.V90.bhattacharyya_overlap_bounds_and_identity}]
+\label{thm:resonance-bhattacharyya}
+Define the undiluted pairwise civilization resonance $H_{\mathrm{civ}} := \frac{1}{M(M-1)}\sum_{i\neq j} c_{ij}$ and the discrete Bhattacharyya overlap coefficient $BC(p,q) := \sum_{x\in\alpha}\sqrt{p(x)q(x)}$ for $p, q \in \FinDist(\alpha)$.
+\begin{enumerate}
+  \item \emph{Scale invariance}: If $c_{ij} = c \in (0,1)$ for all $i \neq j$, then $H_{\mathrm{civ}} = c$ for every $M \ge 2$, whereas the $M$-fold product $c^M \to 0$;
+  \item \emph{Bhattacharyya tight bounds and identity}: For all $p, q \in \FinDist(\alpha)$,
+  \[
+    0 \le BC(p,q) \le 1, \qquad BC(p,p) = 1, \qquad \bigl(\forall x,\; p(x)q(x) = 0\bigr) \implies BC(p,q) = 0,
+  \]
+  where the upper bound follows directly from AM--GM: $\sqrt{p(x)q(x)} \le \frac{1}{2}(p(x)+q(x))$.
+\end{enumerate}
+\end{theorem}
+
+Phenomenologically (\LayerB), Theorem~\ref{thm:synergy-eta} cleanly separates \emph{true synergy} (high individual marginal heterogeneity $H(P_i)$ coupled with protocol-compressed joint entropy, yielding high $\eta$, as in surgical teams or kernel-engineering communities), \emph{fragmented mobs} ($\eta \to 0$), and \emph{bubble pseudo-synergy} (herding collapses $H(P_i) \to 0$ so apparent pairwise overlap $H_{\mathrm{civ}}$ spikes while heterogeneous liquidity vanishes, triggering abrupt regime stampedes).
+
+% ============================================================================
+\section{Five Emergence Theorems and Structural Causal Intelligence}
+\label{sec:emergence}
+% ============================================================================
+
+Classical certainty---Boolean logic, eternal arithmetic, deterministic causality, reflexive selfhood, and civilization---is not a pre-installed bedrock of nature, but a sequence of macroscopic limits and phase transitions emerging from probability cloud dynamics (T1--T5).
+
+\subsection{T1 Logical Emergence: High-Probability Limits and Paradox Resolution}
+
+\begin{theorem}[T1 --- Logical Emergence: Soft Modus Ponens, Fano Zero-Entropy Limit, and Damped Liar Paradox; \LayerA, \leanid{ProbabilityCloudStrict.Ch3.T1_soft_modus_ponens}, \leanid{ProbabilityCloudStrict.Ch3.T1_fano_entropy_bound}, \leanid{ProbabilityCloudStrict.Ch3.T1_fano_bound_tendsto_zero}, \leanid{ProbabilityCloudStrict.Ch3.T1_damped_liar_paradox_convergence}]
+\label{thm:T1-logic}
+\begin{enumerate}
+  \item \emph{Soft modus ponens}: In any finite probability space, if $P(A) \ge 1 - \delta$ and $P(A\cap B) \ge (1-\varepsilon)P(A)$ ($0 \le \delta,\varepsilon \le 1$), then
+  \[
+    P(B) \ge (1-\delta)(1-\varepsilon) \ge 1 - \delta - \varepsilon,
+  \]
+  converging to classical Boolean deduction $P(B)=1$ as $\delta,\varepsilon \to 0$;
+  \item \emph{Fano zero-entropy limit}: On a $k$-outcome space ($k \ge 2$), if $q \in \FinDist(\mathrm{Fin}\,k)$ concentrates mass $1-\varepsilon$ on one outcome $y^*$ ($0 < \varepsilon < 1$), Gibbs' inequality directly gives
+  \[
+    H(q) \le -\bigl((1-\varepsilon)\ln(1-\varepsilon) + \varepsilon\ln\varepsilon\bigr) + \varepsilon\ln(k-1) \xrightarrow{\varepsilon \to 0^+} 0,
+  \]
+  collapsing stochastic channels into deterministic functions $y = f(x)$;
+  \item \emph{Damped liar paradox}: Replacing Boolean explosion ($L \leftrightarrow \neg L$) with damped probabilistic updating $p_{t+1} = (1-\alpha)p_t + \alpha(1-p_t)$ ($0 < \alpha < 1$) yields the exact closed form
+  \[
+    p_t - \frac{1}{2} = (1 - 2\alpha)^t\left(p_0 - \frac{1}{2}\right) \xrightarrow{t\to\infty} 0,
+  \]
+  resolving the paradox cleanly to the maximum-entropy fixed point $p^* = \frac{1}{2}$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{T3 Mathematical Emergence: Koopman Time-Invariants and Truth-Degree Monotonicity}
+
+Two raindrops merging on a leaf obey ``$1 + 1 = 1$'' at the droplet scale, yet strictly obey ``$1 + 1 = 2$'' at the conserved water-molecule scale. Mathematical laws capture \emph{time-invariants} of evolutionary generators.
+
+\begin{theorem}[T3 --- Koopman Duality and Isolated Attractor Invariance; \LayerA, \leanid{ProbabilityCloudStrict.Ch3.T3_koopman_duality_and_invariance}, \leanid{ProbabilityCloudStrict.Ch3.T3_isolated_attractor_occupation_is_time_invariant}]
+\label{thm:T3-math}
+Let $L \in \R^{n\times n}$ be a finite-dimensional forward evolution generator with adjoint Koopman generator $L^\dagger = L^\top$ acting on observables $\Phi \in \R^n$.
+\begin{enumerate}
+  \item \emph{Duality}: $\langle \Phi, L\rho \rangle = \langle L^\top \Phi, \rho \rangle$ for all $\Phi, \rho \in \R^n$;
+  \item \emph{Conservation criterion}: $\Phi \in \ker L^\top \iff \forall \rho \in \R^n,\; \langle \Phi, L\rho \rangle = 0$;
+  \item \emph{Subspace structure}: $\ker L^\top$ is closed under linear combinations;
+  \item \emph{Emergent discrete counting}: If $L$ conserves probability (zero column sums) and attractor subset $A$ admits zero \emph{bidirectional} tunneling (both incoming and outgoing boundary rates vanish---note that disallowing only outflow yields an absorbing set with growing, not constant, mass), then the indicator vector satisfies $L^\top \mathbf{1}_A = 0$, making attractor occupation an exact time-invariant.
+\end{enumerate}
+\end{theorem}
+
+(Infinite-dimensional continuum extensions to Fokker--Planck/Koopman differential operators require standard domain, denseness, and adjoint regularity hypotheses and are not re-formalized in Lean~4.)
+
+Across finite observational windows $[0, T_w]$, the continuous phenomenological \emph{Truth-Degree} of a model $M$ on domain $\mathcal{D}$ (\LayerB) is $\mathcal{T}_{\mathrm{cont}}(M; T_w, \mathcal{D}) = \exp\!\bigl(-\frac{1}{T_w}\int_0^{T_w}\DKL(\rho_{\mathrm{real}}\|\rho_M)\,dt - \frac{\lambda}{T_w}\int_0^{T_w}\|\dot\theta_M^*\|\,dt\bigr) \in [0,1]$ (setting $\mathcal{T}=0$ when $\DKL=\infty$). Its discrete window-averaged counterpart is mechanized in \texttt{V90}:
+
+\begin{theorem}[T3-B --- Truth-Degree Boundedness, Invariance Criterion, and Monotonicity; \LayerA, \leanid{ProbabilityCloudStrict.V90.truth_degree_invariance_and_window_monotonicity}]
+\label{thm:truth-degree}
+For window length $T_w \ge 1$ and step prediction errors $e, e_1, e_2: \mathrm{Fin}\,T_w \to [0, 1]$ with $e_1(t) \le e_2(t)$ for all $t$, define $\mathcal{T}(M; T_w, \mathcal{D}) := 1 - \frac{1}{T_w}\sum_{t < T_w} e(t)$. Then:
+\begin{enumerate}
+  \item $0 \le \mathcal{T}(M; T_w, \mathcal{D}) \le 1$;
+  \item $\mathcal{T}(M; T_w, \mathcal{D}) = 1 \iff \forall t < T_w,\; e(t) = 0$ (exact time-invariance characterization);
+  \item $\mathcal{T}(M_2) \le \mathcal{T}(M_1)$, with strict inequality $\mathcal{T}(M_2) < \mathcal{T}(M_1)$ whenever $\exists t_0,\; e_1(t_0) < e_2(t_0)$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{T2 Causal Emergence and Structural Causal Intelligence (\texttt{do}-Calculus)}
+
+To separate genuine causal intervention from passive statistical co-occurrence, we formalize a finite discrete \textbf{Confounded Structural Causal Model} $\mathsf{ConfoundedSCM}(Z, X, Y)$ on the DAG $Z \to X$, $Z \to Y$, $X \to Y$, with observational joint law $P_M(z,x,y) = P(z)P(x\mid z)P(y\mid x,z)$ and Pearl's graph-mutilating intervention operator~\cite{Pearl2009} $\mathsf{doIntervene}(M, x_0)$ that severs $Z \to X$ and collapses $X$ onto the zero-variance Dirac mass $\delta_{x_0}$.
+
+\begin{theorem}[T2 --- Backdoor Adjustment, Spurious Rooster Correlation, Simpson's Paradox Reversal, and Observational Non-Identifiability; \LayerA, \leanid{ProbabilityCloudStrict.Ch3.ConfoundedSCM.T2_backdoor_adjustment}, \leanid{ProbabilityCloudStrict.Ch3.ConfoundedSCM.T2_spurious_correlation_zero_causal_effect}, \leanid{ProbabilityCloudStrict.Ch3.T2_rooster_arbitrarily_high_correlation_zero_causality}, \leanid{ProbabilityCloudStrict.Ch3.T2_simpsons_paradox_strict_reversal}, \leanid{ProbabilityCloudStrict.Ch3.T2_non_identifiability_from_observational_data}]
+\label{thm:T2-causality}
+\begin{enumerate}
+  \item \emph{Backdoor adjustment}: Directly from $\mathsf{doIntervene}$,
+  \[
+    P\bigl(Y = y \mid \doop(X = x_0)\bigr) = \sum_{z \in Z} P(Y = y \mid X = x_0, Z = z)\,P(Z = z);
+  \]
+  \item \emph{Zero-causality invariance}: If $P(Y\mid X,Z)$ is structurally independent of $X$, then $P(Y=y\mid \doop(x_0)) = P(Y=y\mid \doop(x_1))$ identically;
+  \item \emph{Rooster--sunrise construction}: For every $\varepsilon \in (0, \frac{1}{2})$, there exists an explicit $\mathsf{ConfoundedSCM}(\mathrm{Bool},\mathrm{Bool},\mathrm{Bool})$ with observational correlation $P_{\mathrm{obs}}(Y=1 \mid X=1) = 1 - \varepsilon$ arbitrarily close to $1$, yet strictly zero interventional effect $P(Y=1\mid\doop(1)) = P(Y=1\mid\doop(0))$;
+  \item \emph{Strict Simpson's paradox reversal}: There exists an explicit binary SCM satisfying $P(Y=1\mid X=1, Z=z) > P(Y=1\mid X=0, Z=z)$ in both strata $z\in\{0,1\}$ and positive interventional effect $P(Y=1\mid\doop(1)) > P(Y=1\mid\doop(0))$, yet strictly reversed observational conditional probability $P_{\mathrm{obs}}(Y=1\mid X=1) < P_{\mathrm{obs}}(Y=1\mid X=0)$;
+  \item \emph{Observational non-identifiability}: There exist two distinct SCMs $M_1$ (pure causal $Y=X$) and $M_2$ (pure confounded $X=Z, Y=Z$) whose observable joint distributions $P_{\mathrm{obs}}(X,Y)$ are \emph{pointwise identical}, yet whose interventional outcomes strictly disagree: $P_{M_1}(Y=1\mid\doop(1)) = 1 \neq 0.5 = P_{M_2}(Y=1\mid\doop(1))$.
+\end{enumerate}
+\end{theorem}
+
+Empirically, Charig et al.~\cite{Charig1986} famously documented Theorem~\ref{thm:T2-causality}(4) in renal calculi surgery: open surgery (Treatment~A) outperformed percutaneous nephrolithotomy (Treatment~B) both for small stones ($93\%$ vs.\ $87\%$) and for large stones ($73\%$ vs.\ $69\%$), yet exhibited a lower pooled aggregate success rate ($78\%$ vs.\ $83\%$) because clinicians disproportionately routed difficult large-stone cases to open surgery.
+
+We define directed \textbf{Causal Strength} via normalized Jensen--Shannon divergence (dividing natural-log $\DJS$ by $\ln 2$ so the metric lies in $[0,1]$):
+\[
+  C(A \to B) := \frac{1}{\ln 2}\sup_{a_1, a_0} \DJS\!\Bigl(P\bigl(B \mid \doop(a_1)\bigr) \;\Big\|\; P\bigl(B \mid \doop(a_0)\bigr)\Bigr) \in [0, 1].
+\]
+Echoing Hoel's macroscopic causal emergence~\cite{Hoel2013}, coarse-graining cancels microscopic thermal noise by $1/\sqrt{N}$ while coherently summing directional potential gradients, elevating $C$ past $C_{\mathrm{crit}}$.
+
+\begin{remark}[Information-Theoretic Boundary on Autoregressive LLMs]
+Theorem~\ref{thm:T2-causality}(5) establishes a precise boundary: without structural priors or interventional feedback, \emph{solely} given passive observational distribution $P_{\mathrm{obs}}(X,Y)$ (even as sample size $N \to \infty$), interventional effects under unobserved confounding are information-theoretically unidentifiable. This does \emph{not} claim LLMs can perform zero causal reasoning (human corpora contain explicit randomized trials and physics laws retrievable by pattern recombination); rather, it proves that on \emph{out-of-distribution (OOD)} novel confounding structures lacking corpus intervention records, scaling next-token prediction $\mathcal{L}_{\mathrm{AR}} = -\sum_t \ln P_\theta(x_t\mid x_{<t})$ alone cannot pierce Pearl's Rung~1 association ceiling.
+\end{remark}
+
+In our V6.2 Causal Probability Cloud architecture (\LayerB), each concept node carries $(\mu_i, \sigma_i^2)$ and directed causal edges $(C(U\to V)\in [0,1],\; w_{UV}\in[-1,1])$ where sign is carried exclusively by $w_{UV}$. Applying \texttt{intervene}$(X, x^*)$ severs incoming edges $w_{U\to X} := 0$, sets $\sigma_X^2 := 0$, and propagates $\Delta V = \Delta U \cdot C(U\to V)\cdot w_{UV}$.
+
+\begin{theorem}[Causal Propagation Decay Depth Law; \LayerA{} math / \LayerB{} depth specialization, \leanid{ProbabilityCloudStrict.Ch3.causal_propagation_decay_depth}]
+\label{thm:causal-decay}
+For single-step attenuation factor $\gamma = C\cdot |w| \in (0,1)$ and noise floor $\theta \in (0,1)$, the $d$-hop propagated effect falls below noise if and only if
+\[
+  \gamma^d < \theta \iff d > \frac{\ln \theta}{\ln \gamma}.
+\]
+\end{theorem}
+
+Thus the common engineering heuristic $\mathsf{Depth} \le 3$ is not a universal constant, but a \LayerB{} Pareto cutoff around $\gamma \approx 0.6$, $\theta \approx 0.2$ (where $\gamma^3 = 0.216 \ge \theta > \gamma^4 = 0.1296$). As a synthetic pedagogical demonstration (\LayerB): suppose a SaaS renewal report shows $-18\%$ lower renewal among clients purchasing premium customer success ($A$), confounded by high enterprise complexity ($Z \to A$: $C=0.85, w=+0.92$; $Z \to B$: $C=0.70, w=-0.90$). With ticket-resolution speed mediator $M$ ($A \to M$: $C=0.80, w=+0.88$; $M \to B$: $C=0.65, w=+0.85$) and direct billing drag ($A \to B$: $C=0.12, w=-0.80$), executing \texttt{intervene}$(A, +1.0)$ cuts $Z\to A$ and yields
+\[
+  \Delta M = +0.704, \qquad \Delta B_{\mathrm{direct}} = -0.096, \qquad \Delta B_{\mathrm{indirect}} \approx +0.389 \implies \Delta B_{\mathrm{total}} = +0.293,
+\]
+strictly inverting the spurious $-18\%$ observational penalty.
+
+\subsection{T4 Metacognitive Calibration, Qualia Demarcation, and Reason--Emotion Unification}
+
+We strictly bisect T4 (Consciousness / Self-Awareness Emergence) across \LayerA{} and \LayerC.
+
+\begin{theorem}[T4 --- Second-Order Metacognitive Calibration Gain; \LayerA, \leanid{ProbabilityCloudStrict.Ch3.T4_metacognitive_calibration_gain}]
+\label{thm:T4-metacog}
+Let a first-order model ($K=1$) carry unobserved parameter bias $\theta_1 \neq \theta^*$. When a second-order metacognitive loop ($K \ge 2$) obtains an externally anchored error signal $e = \theta_1 - \theta^*$ and updates $\theta_2 = \theta_1 - \alpha(\theta_1 - \theta^*)$, squared risk decreases strictly if and only if $0 < \alpha < 2$:
+\[
+  (\theta_2 - \theta^*)^2 < (\theta_1 - \theta^*)^2 \iff 0 < \alpha < 2.
+\]
+\end{theorem}
+
+Crucially, external grounding is essential: a closed self-referential loop estimating bias from hallucinated internal noise $\delta_e$ can increase risk. Moreover, respecting Chalmers' Hard Problem of consciousness~\cite{Chalmers1995}, we explicitly assign first-person subjective experience (\emph{qualia}) to \LayerC: dynamical $K \ge 2$ recursion explains functional calibration and goal reweighting (Theorem~\ref{thm:free-agent-reweight}), without claiming to derive phenomenal experience mathematically.
+
+Neurologically, Damasio's ventromedial prefrontal cortex patient Elliot~\cite{Damasio1994} preserved normal-to-superior performance on standard intelligence and logical reasoning tests, yet suffered severe real-world decision paralysis when stripped of affective somatic signaling. Within Fokker--Planck dynamics, rational deduction corresponds to slow local gradient drift ($-\nabla U$), while emotional intuition corresponds to fast global diffusive exploration ($\nabla\cdot(D\nabla\rho)$).
+
+\begin{theorem}[Reason--Emotion Double-Well Unification; \LayerA, \leanid{ProbabilityCloudStrict.Ch3.reason_emotion_double_well_unification}]
+\label{thm:reason-emotion}
+Consider the asymmetric double-well potential $U(x) = \frac{x^4}{4} - \frac{5x^3}{6} + \frac{x^2}{2}$, whose derivative $U'(x) = x(x - \frac{1}{2})(x - 2)$ yields a suboptimal local minimum at $x_{\mathrm{loc}} = 0$ ($U(0)=0$), a saddle barrier at $x_{\mathrm{bar}} = \frac{1}{2}$ of exact height $\Delta U = U(\frac{1}{2}) - U(0) = \frac{7}{192} \approx 0.0365$, and a deeper global minimum at $x_{\mathrm{glob}} = 2$ ($U(2) = -\frac{2}{3}$). Then:
+\begin{enumerate}
+  \item \emph{Zero-diffusion rational deadlock ($D=0$)}: The constant trajectory $x(t) \equiv 0$ solves $\dot{x} = -U'(x)$ for all $t \ge 0$---pure gradient descent freezes permanently at the suboptimal well;
+  \item \emph{Diffusive global escape ($D = \beta^{-1} > 0$)}: Under the Gibbs--Boltzmann stationary density $\pi_\beta(x) \propto e^{-\beta U(x)}$, the global-to-local density ratio strictly exceeds~$1$ and diverges upon annealing:
+  \[
+    \frac{\pi_\beta(2)}{\pi_\beta(0)} = \exp\!\left(\frac{2}{3}\beta\right) > 1, \qquad
+    \lim_{\beta \to +\infty}\frac{\pi_\beta(2)}{\pi_\beta(0)} = +\infty.
+  \]
+\end{enumerate}
+\end{theorem}
+
+Note the vital dynamical distinction between stationary mass ratios and finite-time escape: by Kramers' law (Section~\ref{sec:failure-exploration}), barrier-crossing times scale as $\exp(\beta \Delta U)$. Starting at ultra-low temperature ($\beta \gg 1$) still traps finite-lifetime agents at $x=0$; optimal dual-mode intelligence requires \emph{simulated annealing}---elevated diffusive exploration $D(t)$ during regime discovery, followed by disciplined cooling into rational drift convergence.
+
+\subsection{T5 Collective Civilization Synergy Phase Transition}
+
+When Stage~3 free agents couple through language, mathematical invariants, and institutional contracts, collective synergy $\eta$ undergoes a bistable phase transition formalized in \texttt{V90}:
+
+\begin{theorem}[T5 --- Civilization Synergy Bistable Phase Threshold; \LayerA, \leanid{ProbabilityCloudStrict.V90.T5_civilization_synergy_phase_threshold}]
+\label{thm:T5-civ}
+Consider the cubic collective synergy order-parameter flow $\dot{\eta} = r\eta(\eta - \eta_c)(1 - \eta)$ with coupling rate $r > 0$ and critical phase threshold $0 < \eta_c < 1$. Then:
+\begin{enumerate}
+  \item \emph{Three fixed points}: disordered fragmentation $\eta = 0$, critical saddle $\eta = \eta_c$, and coherent civilization $\eta = 1$ (realized asymptotically as $M\to\infty$ subject to Theorem~\ref{thm:synergy-eta}'s $1-1/M$ ceiling);
+  \item \emph{Subcritical collapse}: for all $0 < \eta < \eta_c$, $\dot{\eta} < 0$ (insufficiently coordinated groups spontaneously decay toward fragmentation);
+  \item \emph{Supercritical self-amplification}: for all $\eta_c < \eta < 1$, $\dot{\eta} > 0$ (crossing the phase threshold ignites self-reinforcing civilizational coherence).
+\end{enumerate}
+\end{theorem}
+
+% ============================================================================
+\section{Biogenesis Thresholds, Algorithmic Limits, and Decoupled Book~I Interface}
+\label{sec:biogenesis-limits}
+% ============================================================================
+
+\subsection{Information Sovereignty Reversal and Eigen's Error Catastrophe}
+
+Rejecting a flat ``matter--energy--information triad,'' this framework adopts a unitary four-layer emergence sequence (\LayerBPhys{} base $\to$ \LayerA/\LayerB{} dynamics):
+\[
+  \underbrace{(\mathcal{C},\prec) \longrightarrow E \longrightarrow M \longrightarrow I_{\mathrm{passive}}}_{\text{Stage 0 blind physics: M1--M3 only}}
+  \;\xRightarrow{\text{Agent Birth Gate}}\;
+  \underbrace{I_{\mathrm{active}} \dashv (M, E)}_{\text{Stages 1--3: life, P1--P2, free agency}}.
+\]
+Historically (\LayerC{} narrative), biogenesis navigated the DNA--protein chicken-and-egg deadlock across five phased transitions: (1) prebiotic monomer synthesis and chiral symmetry breaking; (2) autocatalytic metabolic hypercycles (e.g., reverse TCA); (3) the RNA world; (4) amphiphilic lipid-vesicle compartmentalization (defeating parasitic RNA tragedies of the commons and instantiating the Stage~1 Markov blanket); and (5) DNA--protein division of labor decoupling archival fidelity ($<10^{-9}$ error) from catalytic speed.
+
+At the third transition, information persistence hits a hard mathematical threshold formalized from Eigen's quasispecies theory~\cite{Eigen1971}:
+
+\begin{theorem}[Eigen Error Catastrophe Threshold; \LayerA, \leanid{ProbabilityCloudStrict.Ch4.eigen_error_catastrophe_threshold}]
+\label{thm:eigen}
+For single-base replication fidelity $q \in (0, 1)$, selective advantage $\sigma > 1$, and genome length $L \in \R$, the master-sequence survival condition $\sigma q^L > 1$ satisfies the exact equivalence and classical upper bound (from $\ln q \le q - 1$):
+\[
+  \sigma q^L > 1 \iff L < \frac{\ln \sigma}{-\ln q} \le \frac{\ln \sigma}{1 - q}.
+\]
+\end{theorem}
+
+As an empirical anchor (\LayerB), the 45-nucleotide RNA polymerase ribozyme \textbf{QT45} exhibits single-base complementary-strand synthesis fidelity $q \approx 0.941$ ($-\ln q \approx 0.0608$) in randomized trinucleotide pools. Substituting $q \approx 0.941$ into Theorem~\ref{thm:eigen}: at $L = 45$, survival requires only $\sigma > 0.941^{-45} \approx 15.4$ (for $\sigma = 20$, exact $L_{\max} \approx 49.3 > 45$, classical bound $\approx 50.8$); by contrast, a 200-nt ribozyme at identical fidelity would require $\sigma > 0.941^{-200} \approx 1.91 \times 10^5$, nearly insurmountable prebiotically. (Honest caveat: QT45 currently requires trinucleotide substrates and weakly alkaline eutectic ice phases rather than autonomous free-solution self-replication.)
+
+\subsection{Algorithmic Computability Hard Boundaries and Three-Way Epistemic Separation}
+
+Beyond biological substrates, four engineering pathways extend life-like attractors: top-down minimal genome rewriting (e.g., JCVI-syn3.0 at 473 genes), bottom-up synthetic cells (phospholipid vesicles + TX-TL systems), non-carbon/non-cellular heterogeneous assemblies (MOFs, coacervates), and purely digital information agents. Against uncritical ``omniscient algorithmic singularity'' claims, computability theory enforces strict cardinality and decidability walls:
+\[
+  \text{Decidable Problems} \;\subsetneq\; \text{Algorithmic Universe (r.e.)} \;\subsetneq\; \text{Universal Possibility Space}.
+\]
+
+\begin{theorem}[Cantor Separation and Halting Undecidability; \LayerA, \texttt{[propext]}-only, \leanid{ProbabilityCloudStrict.Ch4.cantor_universal_strictly_exceeds_algorithmic}, \leanid{ProbabilityCloudStrict.Ch4.halting_problem_undecidable}]
+\label{thm:computability}
+Using solely propositional extensionality (\texttt{[propext]}), without classical choice or quotient soundness:
+\begin{enumerate}
+  \item \emph{Universal exceeds algorithmic}: No surjection $f: \N \to (\N \to \mathrm{Bool})$ exists (diagonal witness $g(n) = \neg f(n)(n)$); countable program enumerations form a vanishingly small proper subset of mathematical possibility space;
+  \item \emph{Halting undecidability}: In any universal computational model admitting diagonal self-reference, no total decider $\mathsf{halts}: \N \to \N \to \mathrm{Bool}$ decides halting for all program--input pairs~\cite{Turing1936}.
+\end{enumerate}
+\end{theorem}
+
+Combined with G\"odel's Second Incompleteness Theorem~\cite{Godel1931} (no consistent, recursively enumerable formal system strong enough for Peano arithmetic can prove its own consistency internally), these theorems establish an immutable ceiling on closed formal algorithms. Crucially, our epistemic discipline prevents illegitimate leaps across layers:
+\begin{itemize}
+  \item \textbf{\LayerA{} (Formal Computability)}: Theorems~\ref{thm:computability} and G\"odel's theorem bound closed formal algorithms strictly; they do \emph{not} logically entail either empirical LLM collapse or biological supremacy over silicon.
+  \item \textbf{\LayerB{} (Empirical Model Collapse)}: Tail truncation and diversity erosion when generative models train recursively on their own synthetic outputs (Shumailov et al., \emph{Nature} 2024~\cite{Shumailov2024}) is a finite-sample statistical resampling and variance-accumulation phenomenon aligned with Data Processing Inequality (Corollary~\ref{cor:R4}), cured by continuous external observation and environmental \texttt{do}-feedback---not a deductive consequence of G\"odel's theorem.
+  \item \textbf{\LayerC{} (Carbon--Silicon Governance Pact)}: Because carbon-based organisms carry evolutionarily encoded mortality stakes while silicon systems lack endogenous biological survival pain, we propose a normative division of labor (``carbon governs teleological direction and ethics; silicon executes high-throughput optimization''). We explicitly do \emph{not} ground this governance stance on the controversial Lucas--Penrose hypothesis that human brains transcend G\"odelian formal limits.
+\end{itemize}
+
+\subsection{Decoupled Book~I v2.0 Physical Interface Summary (\LayerBPhys)}
+\label{sec:book1-interface}
+
+Book~I (\emph{Continuous-Ontology Causal Growth Framework v2.0}) serves as the \emph{primary pluggable physical instantiation} (\LayerBPhys) of M1--M3 in $3+1$-dimensional spacetime without extra dimensions, supersymmetry, or many-worlds branching. Its core postulates clarify two widespread physical misconceptions via a \textbf{Dual-Ruler Principle}:
+\begin{enumerate}
+  \item \emph{Spatial Gravity-Softening Ruler} ($\ell_k = 42.12\,\mu\mathrm{m}$): Separates hard Newtonian $1/r^2$ gravity from ghost-free 5-layer causal-set softened classical gravity below $42.12\,\mu\mathrm{m}$, removing black-hole central singularities. It is \emph{not} a spatial ``quantum vs.\ classical'' dividing line.
+  \item \emph{Mass Gravitational-Bookkeeping Cliff} ($\Gamma_{\mathrm{CQ}} \propto E_G/\hbar \propto M^2$, parameter-free classical--quantum diffusion weight $\eta_{\mathrm{CQ}} = 0.5$): Governs the actual quantum-to-classical transition within a single universal CPTP master equation (32-dimensional local transverse quantum evolution + longitudinal classical gravitational discrete jumps on past-finite causal poset $(\mathcal{C},\prec)$). Light particles (protons, macromolecules, photons over thousand-kilometer satellite links) remain quantum-coherent, whereas a $1\,\mu\mathrm{m}$ diamond microsphere (spatially far smaller than $42.12\,\mu\mathrm{m}$) collapses objectively within $\tau_{\mathrm{dec}} \le 0.4139\,\mathrm{s}$ without any conscious observer---physically instantiating MIC-3.
+\end{enumerate}
+
+Cosmologically, Book~I v2.0 predicts singularity-free regular black holes capped at Hawking temperature $0.522\,\mathrm{K}$ (``primordial black-hole Hawking silence'' until $t_{\mathrm{onset}} = 41.1\,\mathrm{Gyr}$, leaving $1.989\,M_{\mathrm{Moon}}$ zero-temperature classical remnants) and smooth open-causal-bubble dark energy ($\gamma_{\mathrm{DE}} = 1/6$ / non-local relaxation NL-3, $\rho_\Lambda/\rho_{\mathrm{Pl}} \sim 1/\sqrt{N} = 1.387\times 10^{-122}$) free of Big-Rip pathology, while transparently cataloging unsolved open problems (endogenous dark matter P14, thermal leptogenesis P15, strong CP P16, endogenous inflation P17). Book~I commits to \textbf{five zero-escape experimental locks (2026--2035)}: (i) $40/30/20\,\mu\mathrm{m}$ parallel-plate short-range gravity torsion tests; (ii) Euclid/Roman dark-energy $w_0$ evolution; (iii) LiteBIRD/CMB-S4 primordial $B$-mode branches; (iv) Fermi-LAT/LHAASO primordial black-hole $0.522\,\mathrm{K}$ gamma-burst silence; and (v) Bose--Marletto--Vedral (BMV) zero gravitational entanglement alongside Hyper-K/DUNE/ESS tests.
+
+\begin{remark}[Provenance and Non-Endorsement Firewall]
+All Book~I v2.0 numerical values cited in this subsection ($\ell_k = 42.12\,\mu\mathrm{m}$, $\tau_{\mathrm{dec}} \le 0.4139\,\mathrm{s}$, $0.522\,\mathrm{K}$, $41.1\,\mathrm{Gyr}$, $1.989\,M_{\mathrm{Moon}}$, $\eta_{\mathrm{CQ}} = 0.5$) originate strictly from Book~I's self-reported calculations awaiting independent peer verification and 2026--2035 experimental testing. This paper cites them solely as an illustrative \LayerBPhys{} instantiation and does not endorse their physical correctness. By Theorem~\ref{thm:firewall-isolation} and MIC-1--4, falsification of any Book~I lock leaves all 80 \LayerA{} theorems mathematically untouched and preserves Book~II's physical applicability under any MIC-compliant micro-physics.
+\end{remark}
+
+% ============================================================================
+\section{Asymptotic Convergence to Narrow Order Theory, Failure-Value Threshold, and Lock-4 Preregistered Falsification}
+\label{sec:convergence-lock4}
+% ============================================================================
+
+\subsection{Failure of Scalar Mean Substitution and True $O(\sigma^2)$ Taylor Convergence}
+
+Book~III (\emph{Unified Theory of Order and Freedom}) operates inside strongly anchored, low-variance, high-synergy steady states governed by the scalar order equation $\frac{d\Rord}{dt} = Q(t) - D(t)$. Outside that narrow limit, replacing expectations over probability clouds by functions of their means produces severe distortion:
+
+\begin{counterexample}[Jensen Multiplicative Distortion Counterexample; \LayerA, \leanid{ProbabilityCloudStrict.Ch5.jensen_multiplicative_distortion_counterexample}]
+\label{cex:jensen}
+Suppose an agent sits with equal probability $\frac{1}{2}$ on two mutually exclusive branches $(Z_G = 1, Z_R = 0)$ and $(Z_G = 0, Z_R = 1)$. True expected multiplicative output is $\E[Z_G Z_R] = 0$, whereas naive mean substitution predicts $\E[Z_G]\E[Z_R] = \frac{1}{2}\cdot\frac{1}{2} = \frac{1}{4} \neq 0$, mistaking the empty trough between two bimodal peaks for a viable optimum.
+\end{counterexample}
+
+Let open density $\rho(x,t)$ obey the resonantly coupled generalized Fokker--Planck equation $\partial_t \rho = -\nabla\cdot(v_{\mathrm{drift}}\rho) + \nabla\cdot(D_{\mathrm{diff}}\nabla\rho) + \mathcal{C}_{\mathrm{res}}[\rho,\{\rho_j\};\eta]$, and define real order functional $R_{\mathrm{real}}[\rho] := \int_\Omega \Phi_{\mathrm{ord}}(x)\rho(x,t)\,dx$. Under vanishing boundary flux, integration by parts yields $\dot{R}_{\mathrm{real}}[\rho] = Q[\rho] - D[\rho]$ with $Q[\rho] = \E_\rho[\nabla\Phi_{\mathrm{ord}}\cdot v_{\mathrm{drift}}]$. Rather than smuggling convergence into definitions (e.g., hard-coding $Q - D + c\sigma^2$), we derive true quadratic convergence directly from Taylor's remainder theorem:
+
+\begin{theorem}[True Second-Order $O(\sigma^2)$ Taylor Convergence; \LayerA, \leanid{ProbabilityCloudStrict.Ch5.quadratic_taylor_remainder_bound}, \leanid{ProbabilityCloudStrict.Ch5.taylor_second_order_convergence_bound}]
+\label{thm:taylor-convergence}
+Let $g: \R \to \R$ be twice differentiable with uniformly bounded second derivative $|g''(t)| \le M$ ($M \ge 0$). Then for every $x, \mu \in \R$, $|g(x) - g(\mu) - g'(\mu)(x - \mu)| \le \frac{M}{2}(x - \mu)^2$. Consequently, for any finite probability distribution $P \in \FinDist(\alpha)$ and random variable $X$ with mean $\mu = \E_P[X]$ and variance $\sigma^2 = \Var_P(X)$, the first-order term $\E_P[g'(\mu)(X-\mu)] = 0$ cancels identically, yielding
+\[
+  \bigl|\E_P[g(X)] - g(\mu)\bigr| \le \frac{M}{2}\Var_P(X) = \frac{M}{2}\sigma^2.
+\]
+\end{theorem}
+(Under standard real analysis, the same pointwise bound integrates directly under Lebesgue measure whenever $\E[X^2] < \infty$.)
+
+\subsection{Finite-Time Discrete Gr\"onwall Trajectory Convergence (\texttt{V90})}
+
+Instantaneous drift approximation $|\E[g(X)] - g(\mu)| \le \frac{M}{2}\sigma^2$ does not automatically guarantee trajectory convergence over finite time intervals, because chaotic stretching ($L > 0$) amplifies local residuals exponentially. Our \texttt{V90} closure module seals this gap mechanically via discrete Gr\"onwall control:
+
+\begin{theorem}[Theorem 5.2-B --- Finite-Time Discrete Gr\"onwall Convergence; \LayerA, \leanid{ProbabilityCloudStrict.V90.finite_time_discrete_gronwall_convergence}]
+\label{thm:discrete-gronwall}
+Let the trajectory error sequence $e: \N \to \R$ between generalized probability-cloud evolution and narrow deterministic evolution satisfy $e_0 \ge 0$ and the one-step recursion
+\[
+  e_{k+1} \le (1 + L\Delta t)\,e_k + \frac{M}{2}\sigma^2 \Delta t
+\]
+for Lipschitz constant $L > 0$, step size $\Delta t > 0$, curvature bound $M \ge 0$, and dispersion $\sigma \ge 0$. Then for every $n \in \N$, both the exact geometric bound and the exponential Gr\"onwall envelope hold:
+\[
+  e_n \le (1 + L\Delta t)^n e_0 + \frac{M\sigma^2}{2L}\bigl((1 + L\Delta t)^n - 1\bigr)
+      \le e^{n L\Delta t} e_0 + \frac{M\sigma^2}{2L}\bigl(e^{n L\Delta t} - 1\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+The first inequality follows by induction on $n$, using $(1+L\Delta t)\frac{M\sigma^2}{2L}((1+L\Delta t)^k - 1) + \frac{M}{2}\sigma^2\Delta t = \frac{M\sigma^2}{2L}((1+L\Delta t)^{k+1}-1)$. The second follows immediately from $1 + L\Delta t \le e^{L\Delta t}$ raised to the $n$-th power.
+\end{proof}
+
+\begin{corollary}[Corollary 5.2-B --- Uniform $O(\sigma^2)$ Vanishing Limit; \LayerA, \leanid{ProbabilityCloudStrict.V90.finite_time_gronwall_vanishes_as_variance_zero}]
+\label{cor:gronwall-vanish}
+Fix any finite horizon $n \in \N$, parameters $L > 0, \Delta t > 0, M \ge 0$, and tolerance $\varepsilon > 0$. Setting $C := \frac{M}{2L}(e^{n L\Delta t} - 1) \ge 0$ and explicit modulus $\delta := \sqrt{\varepsilon/(C+1)} > 0$, every aligned trajectory ($e_0 = 0$) satisfying the recursion of Theorem~\ref{thm:discrete-gronwall} with $0 \le \sigma < \delta$ obeys $e_n < \varepsilon$.
+\end{corollary}
+
+In continuous time (\LayerA{} classical ODE extension), if the deterministic drift is strongly contracting inside an attractor basin---$(f(r_1)-f(r_2))(r_1-r_2) \le -\kappa(r_1-r_2)^2$ with $\kappa > 0$---then $e(t) \le e(0)e^{-\kappa t} + \varepsilon_0/\kappa$ remains uniformly $O(\sigma_{\max}^2 + \delta_{\mathrm{res}})$ for all $t \ge 0$. Inside chaotic stretching regimes ($L \gg 0$), by contrast, even tiny initial variance eventually invalidates single-track extrapolation.
+
+\subsection{Four-Factor Veto-Zero Non-Uniqueness, Multilinear Uniqueness, and Open Non-Conservation}
+
+Early drafts claimed that requiring a deterministic output function $Q(\lambda, Z_G, Z_R, K_c)$ to vanish whenever any factor vanishes, normalize at $(1,1,1)$, and increase monotonically uniquely forced $Q = \lambda Z_G Z_R K_c$. We refute that overclaim with an explicit counterexample and supply the exact necessary and sufficient uniqueness patch:
+
+\begin{counterexample}[Non-Uniqueness of Four-Factor Veto-Zero Product; \LayerA, \leanid{ProbabilityCloudStrict.Ch5.non_uniqueness_of_four_factor_product_audit}]
+\label{cex:four-factor}
+The functions $Q_1(z_G, z_R, k_C) = z_G z_R k_C$ and $Q_2(z_G, z_R, k_C) = z_G^2 z_R k_C$ both satisfy zero-veto ($x=0 \vee y=0 \vee z=0 \implies Q=0$), peak normalization $Q(1,1,1)=1$, and strict monotonicity in $z_G$ on $(0,1]^3$, yet disagree at $(\frac{1}{2}, 1, 1)$: $Q_1 = \frac{1}{2} \neq \frac{1}{4} = Q_2$.
+\end{counterexample}
+
+\begin{proposition}[Multilinear Veto-Zero Uniqueness; \LayerA, \leanid{ProbabilityCloudStrict.V72.multilinear_veto_zero_uniqueness}]
+\label{prop:multilinear-unique}
+If $Q: \R^3 \to \R$ is \emph{coordinatewise affine linear} (multiaffine: fixing any two arguments leaves an affine function $ax+b$ of the third), satisfies zero-veto ($x=0 \vee y=0 \vee z=0 \implies Q(x,y,z)=0$), and obeys $Q(1,1,1) = \lambda$, then uniquely for all $(x,y,z) \in \R^3$:
+\[
+  Q(x,y,z) = \lambda\,x y z.
+\]
+\end{proposition}
+
+Epistemically, convergence to $d\Rord/dt = Q_{\mathrm{det}} - D_{\mathrm{det}}$ at rate $O(\sigma^2)$ is \LayerA, whereas specializing $Q_{\mathrm{det}} = \lambda Z_G Z_R K_c$ requires the explicit empirical \LayerB{} assumption of coordinatewise multilinearity (neglecting saturation or diminishing returns). Simultaneously, open systems never obey a conservation law of order:
+
+\begin{theorem}[Open Dissipative Non-Conservation and Landauer Balance; \LayerA, \leanid{ProbabilityCloudStrict.Ch5.open_dissipative_non_conservation_and_landauer}]
+\label{thm:open-nonconservation}
+Under strictly positive baseline dissipation $D > 0$: (i) abandoning directed output ($Q = 0$) enforces spontaneous order decay ($Q - D < 0$); (ii) strong directed drift work ($Q > D$) creates net positive order ($Q - D > 0$), refuting closed order conservation; and (iii) any local entropy drop $-\Delta I$ paired with Landauer environmental dissipation $\Delta S_{\mathrm{env}} \ge \Delta I$ strictly preserves global entropy monotonicity $(-\Delta I) + \Delta S_{\mathrm{env}} \ge 0$.
+\end{theorem}
+
+\paragraph{Operational Crisis Regimes and Switching Protocol (\LayerB).}
+Managers and quantitative risk engines must guard against three \emph{pseudo-convergence traps} (mistaking ex-post survivor smoothness for $\sigma^2 \to 0$, echo-chamber consensus for global $\eta$, or proxy-KPI optimization for genuine goal alignment $Z_G$). Four high-intensity crisis regimes shatter narrow single-track dynamics: (1) \emph{Black Swans} (e.g., 1998 LTCM collapse; April 2020 WTI crude oil dropping to $-37.63$\,USD/bbl); (2) \emph{Systemic Financial Crashes} (2008 Lehman / March 2020 equity circuit breakers, where $\eta$ ruptures into liquidity stampedes); (3) \emph{0-to-1 Startup Cold Starts} ($Z_G \ll 1, Z_R \approx 0$); and (4) \emph{AI Paradigm Shifts} (reversing legacy potential landscapes $\Phi_{\mathrm{ord}}$). Practically, twelve observable \LayerB{} red-light indicators are monitored across three axes---variance/tails ($>4\sigma$ events $\ge 2$/quarter, mean--mode bifurcation, $>50\%$ buffer breach, cross-line drawdown correlation), consensus/synergy (weekly/monthly $\Wtwo$ jump $>3\times$ historical mean, bid--ask spread explosion, cascading contract defaults, doubled internal coordination distortion), and goal/attractor health (persistent yield decay despite tuning, zero-marginal-cost entrant displacement, collective legacy-expert failure, repeated strategic oscillation). Triggering $\ge 2$ red lights along any axis invokes a four-step mandatory switch: (1) halt linear extrapolation; (2) audit extreme tail survival boundaries $\partial S_\varepsilon$; (3) decouple rigid assets into fast low-cost \texttt{do}-experiments; and (4) return to narrow compounding only after a new attractor stabilizes.
+
+\subsection{Failure-Value Exact Cubic Threshold and Interior Optimal Exploration Rate}
+\label{sec:failure-exploration}
+
+Informal heuristics often assert unconditionally that ``one instructive failure exceeds three successes'' or that ``every system should allocate exactly $10\%$ to chaotic exploration.'' We strip away heuristic mystification by proving exact \LayerA{} thresholds alongside their explicit failure counterexamples and \LayerB{} parameterization boundaries.
+
+\begin{theorem}[Exact Failure Self-Information Threshold, Cubic Root Bounds, and Uniform Pruning Drop; \LayerA, \leanid{ProbabilityCloudStrict.Ch5.failure_self_information_exact_threshold}, \leanid{ProbabilityCloudStrict.V72.cubic_failure_root_unique_and_bounds}, \leanid{ProbabilityCloudStrict.Ch5.support_pruning_exact_entropy_drop}]
+\label{thm:failure-threshold}
+Define Shannon self-information $I(p) := -\ln p$ for $p \in (0,1)$.
+\begin{enumerate}
+  \item A single failure carries strictly more self-information than a single success iff $p > \frac{1}{2}$;
+  \item A single failure exceeds three consecutive successes precisely on the cubic threshold:
+  \[
+    I(1 - p) > 3\,I(p) \iff -\ln(1 - p) > -3\ln p \iff 1 - p < p^3 \iff p > p_3,
+  \]
+  where $h(p) = p^3 + p - 1$ ($h'(p) = 3p^2 + 1 > 0$, Cardano discriminant $\frac{1}{4} + \frac{1}{27} = \frac{31}{108} > 0$) has a \emph{unique} real root
+  \[
+    p_3 = \sqrt[3]{\frac{1}{2} + \sqrt{\frac{31}{108}}} - \sqrt[3]{\sqrt{\frac{31}{108}} - \frac{1}{2}} \in (0.6823, 0.6824), \qquad p_3 \approx 0.6823278;
+  \]
+  \item \emph{Valid regime vs.\ explicit refutation}: At high prior confidence $p = 0.7 > p_3$ ($0.3 < 0.343 = 0.7^3$), $I(0.3) \approx 1.204 > 1.070 \approx 3I(0.7)$ holds strictly; whereas at $p = 0.6 < p_3$ ($0.4 > 0.216 = 0.6^3$), $I(0.4) \approx 0.916 < 1.532 \approx 3I(0.6)$ strictly \emph{violates} the 3-to-1 heuristic;
+  \item \emph{Uniform support pruning}: Under a \emph{uniform} prior over $N$ hypotheses, ruling out $m$ falsified hypotheses ($0 < m < N$) reduces posterior Shannon entropy by exactly
+  \[
+    \Delta S = \ln N - \ln(N - m) = -\ln\!\left(1 - \frac{m}{N}\right) > 0.
+  \]
+  (Recall Counterexample~\ref{cex:nonuniform-pruning}: this Shannon entropy identity fails for non-uniform priors, whereas KL gain $-\ln(1-p_f)$ holds universally.)
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Kramers Zero-Noise Freeze and Interior Optimal Exploration Rate; \LayerA, \leanid{ProbabilityCloudStrict.Ch5.kramers_escape_vanishes_at_zero}, \leanid{ProbabilityCloudStrict.Ch5.interior_optimal_exploration_rate_and_ten_percent_audit}]
+\label{thm:exploration-opt}
+\begin{enumerate}
+  \item \emph{Kramers zero-exploration deadlock}: In the Kramers~\cite{Kramers1940} escape rate expression $r(D) = A\exp(-\Delta U/D)$ ($A > 0, \Delta U > 0$), $r(D) > 0$ for every $D > 0$, yet $\lim_{D \to 0^+} r(D) = 0$---setting exploratory noise to zero traps any finite-horizon agent permanently inside suboptimal basins;
+  \item \emph{Unique interior optimum}: For Kelly-type multiplicative log-utility $L(\varepsilon) = \alpha\ln(1 - \varepsilon) + \beta\ln\varepsilon$ ($\alpha > 0$ exploitation weight, $\beta > 0$ cross-regime exploration weight, $\varepsilon \in (0,1)$), global strict concavity ($L''(\varepsilon) = -\frac{\alpha}{(1-\varepsilon)^2} - \frac{\beta}{\varepsilon^2} < 0$) and $\ln u \le u - 1$ establish the unique global maximum strictly inside $(0,1)$:
+  \[
+    \varepsilon^* = \frac{\beta}{\alpha + \beta} \in (0, 1),
+  \]
+  satisfying $L(\varepsilon) \le L(\varepsilon^*)$ for all $\varepsilon \in (0,1)$ with equality iff $\varepsilon = \varepsilon^*$;
+  \item \emph{Exact $10\%$ parameterization audit}: $\varepsilon^* = \frac{1}{10} \iff \alpha = 9\beta$.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:exploration-opt} draws a razor-sharp epistemic line: selecting logarithmic utility over linear utility (which collapses to corner solution $\varepsilon^* = 0$ whenever $\alpha > \beta$) is a \LayerB{} modeling assumption justified by multiplicative survival processes where zero-out is absorbing; once logarithmic utility is adopted, strict interiority $\varepsilon^* \in (0,1)$ is \LayerA, while the popular ``$10\%$ reserve'' is purely a \LayerB{} parameter corresponding to a $9:1$ exploitation--exploration weighting that must adapt upward in turbulent regimes.
+
+\subsection{Lock-4 Preregistered Out-of-Sample Falsification Protocols (Tracks A, B, and C)}
+\label{sec:lock4}
+
+By our Five-Lock methodology (Section~\ref{sec:five-locks}), mathematical verification alone yields only an internally consistent meta-framework; empirical validation of \LayerB{} engineering models requires pre-locked out-of-sample tests capable of refuting them. \textbf{Status Disclosure}: The three protocols below are \emph{preregistered ex-ante contracts} locked prior to execution and have \emph{not yet been empirically scored} as of manuscript freeze (\texttt{v1.0.0}); they are published openly so independent researchers may adjudicate them without hindsight bias.
+
+\paragraph{Track A: Cross-Asset Financial Crisis Phase-Transition Warning.}
+\begin{itemize}
+  \item \emph{Public dataset \& strict split}: Daily returns of the 11 S\&P~500 GICS sector ETFs plus long-duration U.S.\ Treasuries (TLT), gold (GLD), and high-yield credit (HYG) over 2005--2025. \textbf{Calibration window}: 2005--2014 (includes 2008 crisis; used once to fix equal-frequency bin count $B$ and rolling window $w$). \textbf{Locked out-of-sample (OOS) test window}: 2015--2025 (includes March 2020 circuit breakers, 2022 stock--bond drawdowns, and subsequent shocks; \emph{zero retuning}).
+  \item \emph{Model vs.\ baselines}: Zero-free-weight composite anomaly indicator $\mathcal{A}(t) = \bigl(\Delta \Wtwo(\rho_t, \rho_{t-\Delta t}),\; -\Delta \overline{H(\rho_i)},\; \Delta\eta(t)\bigr)$ benchmarked blindly against three public baselines: GARCH(1,1)-VaR($99\%$), VIX historical 90th-percentile trigger, and rolling correlation-matrix leading eigenvalue $\lambda_{\max}(\mathrm{Corr})$.
+  \item \emph{Metrics \& kill-switch criterion}: Crisis target is forward 20-trading-day maximum drawdown $> 10\%$; primary metrics are PR-AUC and Brier Skill Score with block-bootstrap $95\%$ confidence intervals. \textbf{Falsification rule}: If on 2015--2025 OOS data $\mathcal{A}(t)$ fails to outperform at least two baselines in PR-AUC at one-sided $p < 0.05$, or fails to beat the strongest baseline by at least $+0.03$, the \LayerB{} financial phase-warning model is declared \emph{falsified and retired/rebuilt}.
+\end{itemize}
+
+\paragraph{Track B: Causal Probability Cloud \texttt{do}-Operator vs.\ Pure Autoregressive LLMs on OOD Counterfactuals.}
+\begin{itemize}
+  \item \emph{Public dataset \& OOD split}: Public causal benchmark \textbf{CLADDER} (Jin et al., NeurIPS 2023~\cite{Jin2023}, strictly restricted to Level~2/3 counterfactual and non-standard variable-naming subsets) plus a frozen-seed synthetic OOD Simpson-reversal suite (500 hidden-confounder graphs guaranteed to invert observational correlation vs.\ true interventional effect, with variable semantics decoupled from pretraining corpora).
+  \item \emph{Model vs.\ baselines}: Causal Probability Cloud engine implementing graph mutilation \texttt{intervene} and variance propagation versus equal- or larger-parameter autoregressive Chain-of-Thought (CoT) and self-consistency baselines under identical input context (no leaked hidden graph structure).
+  \item \emph{Metrics \& kill-switch criterion}: Intervention direction accuracy and uncertainty calibration (Expected Calibration Error and Spearman rank correlation $\rho_s$ between predicted variance and actual error). \textbf{Falsification rule}: On the OOD Simpson-reversal suite, if the causal engine fails to beat autoregressive baselines by at least $+15$ percentage points (McNemar test $p < 0.01$), or yields $\rho_s \le 0$, the \LayerB{} V6.2 Causal Probability Cloud module is declared \emph{falsified}.
+\end{itemize}
+
+\paragraph{Track C: Adaptive Optimal Exploration $\varepsilon^* = \beta/(\alpha+\beta)$ vs.\ Fixed $10\%$ Reserve.}
+\begin{itemize}
+  \item \emph{Public simulation environment \& locked seeds}: Standard 10-arm Piecewise-Stationary Multi-Armed Bandit and 1D time-varying asymmetric double-well potential across four barrier-switching rates $\beta/\alpha \in \{0.02, 0.11, 0.30, 0.60\}$, 1,000 pre-locked independent random seeds, horizon $T = 10{,}000$ steps per run.
+  \item \emph{Model vs.\ baselines}: Online-estimated adaptive $\varepsilon^* = \hat{\beta}/(\hat{\alpha}+\hat{\beta})$ policy versus (i) zero-exploration greedy ($\varepsilon = 0$), (ii) hard-coded fixed $10\%$ ($\varepsilon = 0.10$), and (iii) standard discounted-UCB / EXP3.S baselines.
+  \item \emph{Metrics \& kill-switch criterion}: Long-run mean log-wealth growth rate $\frac{1}{T}\ln W_T$ and cross-barrier survival rate. \textbf{Falsification rule}: If across both the high-turbulence ($\beta/\alpha \ge 0.30$) and low-turbulence ($\beta/\alpha = 0.02$) regimes the adaptive $\varepsilon^*$ policy fails to beat both $\varepsilon = 0$ and fixed $\varepsilon = 0.10$ at Welch $t$-test $p < 0.01$, or significantly underperforms EXP3.S beyond estimator variance, the \LayerB{} adaptive exploration rule is declared \emph{falsified}.
+\end{itemize}
+
+% ============================================================================
+\section{Complete 80-Theorem Lean~4 Formalization Audit Appendix and Conclusion}
+\label{sec:audit-appendix}
+% ============================================================================
+
+\subsection{Verbatim 80-Theorem Lean~4 Mechanical Audit Summary}
+
+All formalizable \LayerA{} theorems and boundary counterexamples in this work reside in the open Lean~4 library \texttt{ProbabilityCloudStrict}, compiled and audited under toolchain \texttt{leanprover/lean4:v4.14.0} with Mathlib4 (\texttt{v4.14.0}) via \texttt{lake env lean ProbabilityCloudStrict/AxiomAudit.lean} (December~21, 2026; verbatim archive \texttt{lean4\_axiom\_audit\_80\_theorems.log}). Audit totals:
+\begin{itemize}
+  \item \textbf{Total audited declarations}: \textbf{80} across 9 modules (\texttt{PASS}, 80/80 kernel-verified);
+  \item \textbf{Placeholder / custom axiom counts}: \textbf{0} \texttt{sorryAx}, \textbf{0} custom axioms;
+  \item \textbf{Axiom footprint breakdown}: \textbf{1} pure constructive theorem depending on \textbf{0 axioms} (\leanid{ProbabilityCloudStrict.V90.falsification_firewall_isolation}); \textbf{2} computability theorems depending solely on \texttt{[propext]}; and \textbf{77} theorems depending solely on Lean~4's standard classical foundation \texttt{[propext, Classical.choice, Quot.sound]} (abbreviated \texttt{Std-3} in Table~\ref{tab:audit-80}).
+\end{itemize}
+
+\begin{center}
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}r p{8.4cm} p{3.9cm} p{2.1cm}@{}}
+\caption{Complete verbatim audit registry of all 80 kernel-verified Lean~4 declarations in \texttt{ProbabilityCloudStrict} (\texttt{v1.0.0}), grouped by module. Legend: \texttt{0 axioms} = pure constructive (no axioms); \texttt{[propext]} = propositional extensionality only; \texttt{Std-3} = \texttt{[propext, Classical.choice, Quot.sound]}.}
+\label{tab:audit-80} \\
+\toprule
+\textbf{\#} & \textbf{Exact Lean~4 Declaration Identifier} & \textbf{Role / Paper Reference} & \textbf{Axiom Profile} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{c}{\tablename\ \thetable\ -- \emph{continued from previous page}} \\
+\toprule
+\textbf{\#} & \textbf{Exact Lean~4 Declaration Identifier} & \textbf{Role / Paper Reference} & \textbf{Axiom Profile} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\emph{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+
+\multicolumn{4}{@{}l}{\textbf{Module 1: \texttt{Ch1\_Foundations.lean} (16 declarations)}} \\
+\midrule
+01 & \leanid{ProbabilityCloudStrict.Ch1.FinDist.shannonEntropy_nonneg} & $H(p) \ge 0$ (Thm.~\ref{thm:gibbs-maxent}) & \texttt{Std-3} \\
+02 & \leanid{ProbabilityCloudStrict.Ch1.FinDist.gibbs_inequality} & $\DKL(p\|q) \ge 0$ (Thm.~\ref{thm:gibbs-maxent}) & \texttt{Std-3} \\
+03 & \leanid{ProbabilityCloudStrict.Ch1.FinDist.gibbs_eq_zero_iff} & $\DKL(p\|q)=0 \iff p=q$ (Thm.~\ref{thm:gibbs-maxent}) & \texttt{Std-3} \\
+04 & \leanid{ProbabilityCloudStrict.Ch1.FinDist.shannonEntropy_le_log_card} & $H(p)\le\ln|\alpha|$ (Thm.~\ref{thm:gibbs-maxent}) & \texttt{Std-3} \\
+05 & \leanid{ProbabilityCloudStrict.Ch1.lyapunov_predictability_horizon} & Logarithmic horizon (Thm.~\ref{thm:lyapunov-horizon}) & \texttt{Std-3} \\
+06 & \leanid{ProbabilityCloudStrict.Ch1.effective_boundary_monotone_and_tail_bound} & Effective boundary (Thm.~\ref{thm:effective-boundary}) & \texttt{Std-3} \\
+07 & \leanid{ProbabilityCloudStrict.Ch1.collapse_idempotent} & $\Pi_B\circ\Pi_B = \Pi_B$ (Thm.~\ref{thm:collapse-idempotent}) & \texttt{Std-3} \\
+08 & \leanid{ProbabilityCloudStrict.Ch1.collapse_strictly_irreversible} & Non-injective $\Pi_B$ (Thm.~\ref{thm:collapse-idempotent}) & \texttt{Std-3} \\
+09 & \leanid{ProbabilityCloudStrict.Ch1.law_of_total_expectation} & Tower property (Thm.~\ref{thm:total-variance}) & \texttt{Std-3} \\
+10 & \leanid{ProbabilityCloudStrict.Ch1.law_of_total_variance} & Law of total variance (Thm.~\ref{thm:total-variance}) & \texttt{Std-3} \\
+11 & \leanid{ProbabilityCloudStrict.Ch1.expected_cond_variance_le_variance} & Observation lowers var (Thm.~\ref{thm:total-variance}) & \texttt{Std-3} \\
+12 & \leanid{ProbabilityCloudStrict.Ch1.schur_complement_loewner_contraction} & Schur Loewner bound (Thm.~\ref{thm:kalman-entropy}) & \texttt{Std-3} \\
+13 & \leanid{ProbabilityCloudStrict.Ch1.kalman_projection_strict_entropy_drop} & Kalman entropy drop (Thm.~\ref{thm:kalman-entropy}) & \texttt{Std-3} \\
+14 & \leanid{ProbabilityCloudStrict.Ch1.discrete_fokker_planck_H_theorem} & Discrete FP H-thm (Thm.~\ref{thm:H-theorem}) & \texttt{Std-3} \\
+15 & \leanid{ProbabilityCloudStrict.Ch1.pure_diffusion_shannon_entropy_arrow} & Diffusion arrow $\dot{S}\ge 0$ (Thm.~\ref{thm:H-theorem}) & \texttt{Std-3} \\
+16 & \leanid{ProbabilityCloudStrict.Ch1.ornstein_uhlenbeck_exact_dynamics} & Exact OU cycle (Thm.~\ref{thm:ou-cycle}) & \texttt{Std-3} \\
+
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Module 2: \texttt{Ch2\_ChainAndSynergy.lean} (10 declarations)}} \\
+\midrule
+17 & \leanid{ProbabilityCloudStrict.Ch2.probability_chain_error_bound} & Chain error envelope (Thm.~\ref{thm:chain-error}) & \texttt{Std-3} \\
+18 & \leanid{ProbabilityCloudStrict.Ch2.max_reliable_chain_length_scaling} & Reliable length $L^*$ (Thm.~\ref{thm:chain-error}) & \texttt{Std-3} \\
+19 & \leanid{ProbabilityCloudStrict.Ch2.process_verification_prevents_blowup} & Periodic reset bound (Thm.~\ref{thm:chain-error}) & \texttt{Std-3} \\
+20 & \leanid{ProbabilityCloudStrict.Ch2.total_correlation_eq_klDiv} & Total correlation KL (Thm.~\ref{thm:synergy-eta}) & \texttt{Std-3} \\
+21 & \leanid{ProbabilityCloudStrict.Ch2.shannon_entropy_subadditive} & Joint subadditivity (Thm.~\ref{thm:synergy-eta}) & \texttt{Std-3} \\
+22 & \leanid{ProbabilityCloudStrict.Ch2.joint_entropy_ge_marginal} & Marginal lower bound (Thm.~\ref{thm:synergy-eta}) & \texttt{Std-3} \\
+23 & \leanid{ProbabilityCloudStrict.Ch2.normalized_synergy_eta_rigorous} & $\eta \in [0,1]$ \& indep. (Thm.~\ref{thm:synergy-eta}) & \texttt{Std-3} \\
+24 & \leanid{ProbabilityCloudStrict.Ch2.equal_entropy_synergy_tight_bound} & $\eta \le 1 - 1/M$ (Thm.~\ref{thm:synergy-eta}) & \texttt{Std-3} \\
+25 & \leanid{ProbabilityCloudStrict.Ch2.continuous_gaussian_differential_entropy_negative_counterexample} & Neg.\ diff.\ entropy (Cex.~\ref{cex:neg-diff-entropy}) & \texttt{Std-3} \\
+26 & \leanid{ProbabilityCloudStrict.Ch2.undiluted_pairwise_resonance_scale_invariant} & Scale-inv.\ $H_{\mathrm{civ}}$ (Thm.~\ref{thm:resonance-bhattacharyya}) & \texttt{Std-3} \\
+
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Module 3: \texttt{Ch3\_EmergenceAndCausality.lean} (14 declarations)}} \\
+\midrule
+27 & \leanid{ProbabilityCloudStrict.Ch3.T1_soft_modus_ponens} & Soft modus ponens (Thm.~\ref{thm:T1-logic}) & \texttt{Std-3} \\
+28 & \leanid{ProbabilityCloudStrict.Ch3.T1_fano_entropy_bound} & Fano bound via Gibbs (Thm.~\ref{thm:T1-logic}) & \texttt{Std-3} \\
+29 & \leanid{ProbabilityCloudStrict.Ch3.T1_fano_bound_tendsto_zero} & Fano zero limit (Thm.~\ref{thm:T1-logic}) & \texttt{Std-3} \\
+30 & \leanid{ProbabilityCloudStrict.Ch3.T1_damped_liar_paradox_convergence} & Liar paradox $\to 1/2$ (Thm.~\ref{thm:T1-logic}) & \texttt{Std-3} \\
+31 & \leanid{ProbabilityCloudStrict.Ch3.ConfoundedSCM.T2_backdoor_adjustment} & Backdoor formula (Thm.~\ref{thm:T2-causality}) & \texttt{Std-3} \\
+32 & \leanid{ProbabilityCloudStrict.Ch3.ConfoundedSCM.T2_spurious_correlation_zero_causal_effect} & Zero causal effect (Thm.~\ref{thm:T2-causality}) & \texttt{Std-3} \\
+33 & \leanid{ProbabilityCloudStrict.Ch3.T2_rooster_arbitrarily_high_correlation_zero_causality} & Rooster $1-\varepsilon$ corr. (Thm.~\ref{thm:T2-causality}) & \texttt{Std-3} \\
+34 & \leanid{ProbabilityCloudStrict.Ch3.T2_simpsons_paradox_strict_reversal} & Simpson reversal (Thm.~\ref{thm:T2-causality}) & \texttt{Std-3} \\
+35 & \leanid{ProbabilityCloudStrict.Ch3.T2_non_identifiability_from_observational_data} & Obs.\ non-identif. (Thm.~\ref{thm:T2-causality}) & \texttt{Std-3} \\
+36 & \leanid{ProbabilityCloudStrict.Ch3.causal_propagation_decay_depth} & Causal decay depth (Thm.~\ref{thm:causal-decay}) & \texttt{Std-3} \\
+37 & \leanid{ProbabilityCloudStrict.Ch3.T3_koopman_duality_and_invariance} & Koopman $\ker L^\top$ (Thm.~\ref{thm:T3-math}) & \texttt{Std-3} \\
+38 & \leanid{ProbabilityCloudStrict.Ch3.T3_isolated_attractor_occupation_is_time_invariant} & Attractor count inv. (Thm.~\ref{thm:T3-math}) & \texttt{Std-3} \\
+39 & \leanid{ProbabilityCloudStrict.Ch3.T4_metacognitive_calibration_gain} & Calibration $0<\alpha<2$ (Thm.~\ref{thm:T4-metacog}) & \texttt{Std-3} \\
+40 & \leanid{ProbabilityCloudStrict.Ch3.reason_emotion_double_well_unification} & Double-well $\Delta U=\frac{7}{192}$ (Thm.~\ref{thm:reason-emotion}) & \texttt{Std-3} \\
+
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Module 4: \texttt{Ch4\_ComputabilityAndEvolution.lean} (3 declarations)}} \\
+\midrule
+41 & \leanid{ProbabilityCloudStrict.Ch4.eigen_error_catastrophe_threshold} & Eigen $\sigma q^L > 1$ (Thm.~\ref{thm:eigen}) & \texttt{Std-3} \\
+42 & \leanid{ProbabilityCloudStrict.Ch4.cantor_universal_strictly_exceeds_algorithmic} & Cantor separation (Thm.~\ref{thm:computability}) & \texttt{[propext]} \\
+43 & \leanid{ProbabilityCloudStrict.Ch4.halting_problem_undecidable} & Halting undecidable (Thm.~\ref{thm:computability}) & \texttt{[propext]} \\
+
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Module 5: \texttt{Ch5\_ConvergenceAndAntifragility.lean} (9 declarations)}} \\
+\midrule
+44 & \leanid{ProbabilityCloudStrict.Ch5.jensen_multiplicative_distortion_counterexample} & Bimodal distortion (Cex.~\ref{cex:jensen}) & \texttt{Std-3} \\
+45 & \leanid{ProbabilityCloudStrict.Ch5.quadratic_taylor_remainder_bound} & Pointwise $O(\Delta x^2)$ (Thm.~\ref{thm:taylor-convergence}) & \texttt{Std-3} \\
+46 & \leanid{ProbabilityCloudStrict.Ch5.taylor_second_order_convergence_bound} & True $O(\sigma^2)$ bound (Thm.~\ref{thm:taylor-convergence}) & \texttt{Std-3} \\
+47 & \leanid{ProbabilityCloudStrict.Ch5.non_uniqueness_of_four_factor_product_audit} & 4-factor non-uniq. (Cex.~\ref{cex:four-factor}) & \texttt{Std-3} \\
+48 & \leanid{ProbabilityCloudStrict.Ch5.open_dissipative_non_conservation_and_landauer} & Open non-conserv. (Thm.~\ref{thm:open-nonconservation}) & \texttt{Std-3} \\
+49 & \leanid{ProbabilityCloudStrict.Ch5.failure_self_information_exact_threshold} & $1-p<p^3$ criterion (Thm.~\ref{thm:failure-threshold}) & \texttt{Std-3} \\
+50 & \leanid{ProbabilityCloudStrict.Ch5.support_pruning_exact_entropy_drop} & Uniform pruning (Thm.~\ref{thm:failure-threshold}) & \texttt{Std-3} \\
+51 & \leanid{ProbabilityCloudStrict.Ch5.kramers_escape_vanishes_at_zero} & Kramers freeze (Thm.~\ref{thm:exploration-opt}) & \texttt{Std-3} \\
+52 & \leanid{ProbabilityCloudStrict.Ch5.interior_optimal_exploration_rate_and_ten_percent_audit} & $\varepsilon^*=\frac{\beta}{\alpha+\beta}$, 10\% (Thm.~\ref{thm:exploration-opt}) & \texttt{Std-3} \\
+
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Module 6: \texttt{RevisedAxioms.lean} (11 declarations)}} \\
+\midrule
+53 & \leanid{ProbabilityCloudStrict.RevisedAxioms.metastableV_hasDerivAt} & $V'(x)=x(1-x)$ (Cor.~\ref{cor:R1}) & \texttt{Std-3} \\
+54 & \leanid{ProbabilityCloudStrict.RevisedAxioms.R1_metastable_barrier_dichotomy} & R1 barrier dichotomy (Cor.~\ref{cor:R1}) & \texttt{Std-3} \\
+55 & \leanid{ProbabilityCloudStrict.RevisedAxioms.R2_resonance_unique_global_peak} & R2 unique peak $\omega_{\mathrm{res}}$ (Cor.~\ref{cor:R2}) & \texttt{Std-3} \\
+56 & \leanid{ProbabilityCloudStrict.RevisedAxioms.R2_resonance_breaks_critical_threshold} & R2 breaks threshold (Cor.~\ref{cor:R2}) & \texttt{Std-3} \\
+57 & \leanid{ProbabilityCloudStrict.RevisedAxioms.R3_domino_cascade_extinction_vs_sustained} & R3 cascade dichotomy (Cor.~\ref{cor:R3}) & \texttt{Std-3} \\
+58 & \leanid{ProbabilityCloudStrict.RevisedAxioms.R4_markov_data_processing_inequality} & R4 Markov DPI (Cor.~\ref{cor:R4}) & \texttt{Std-3} \\
+59 & \leanid{ProbabilityCloudStrict.RevisedAxioms.R5_intelligence_order_and_physical_separation} & R5 intel separation (Cor.~\ref{cor:R5-R8-R6}) & \texttt{Std-3} \\
+60 & \leanid{ProbabilityCloudStrict.RevisedAxioms.R6_critical_saddle_leverage} & R6 $O(\delta^2)$ leverage (Cor.~\ref{cor:R5-R8-R6}) & \texttt{Std-3} \\
+61 & \leanid{ProbabilityCloudStrict.RevisedAxioms.R7_closed_dissipation_must_freeze} & R7 closed freeze (Cor.~\ref{cor:R7}) & \texttt{Std-3} \\
+62 & \leanid{ProbabilityCloudStrict.RevisedAxioms.R8_chain_volume_dominates_single_line} & R8a chain volume (Cor.~\ref{cor:R5-R8-R6}) & \texttt{Std-3} \\
+63 & \leanid{ProbabilityCloudStrict.RevisedAxioms.R8_control_information_exact_and_asymmetry} & R8b control asymmetry (Cor.~\ref{cor:R5-R8-R6}) & \texttt{Std-3} \\
+
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Module 7: \texttt{V72\_AuditLemmas.lean} (5 declarations)}} \\
+\midrule
+64 & \leanid{ProbabilityCloudStrict.V72.equal_entropy_synergy_attains_bound} & Diagonal attains $1-\frac{1}{M}$ (Thm.~\ref{thm:synergy-eta}) & \texttt{Std-3} \\
+65 & \leanid{ProbabilityCloudStrict.V72.intelligence_profile_partial_order_not_total} & 2D Pareto non-total (Prop.~\ref{prop:pareto-intel}) & \texttt{Std-3} \\
+66 & \leanid{ProbabilityCloudStrict.V72.nonuniform_pruning_entropy_increase_counterexample} & Non-unif.\ pruning (Cex.~\ref{cex:nonuniform-pruning}) & \texttt{Std-3} \\
+67 & \leanid{ProbabilityCloudStrict.V72.multilinear_veto_zero_uniqueness} & Multilinear uniq. (Prop.~\ref{prop:multilinear-unique}) & \texttt{Std-3} \\
+68 & \leanid{ProbabilityCloudStrict.V72.cubic_failure_root_unique_and_bounds} & $p_3\in(0.6823,0.6824)$ (Thm.~\ref{thm:failure-threshold}) & \texttt{Std-3} \\
+
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Module 8: \texttt{V80\_ThreePlusTwoAxioms.lean} (5 declarations)}} \\
+\midrule
+69 & \leanid{ProbabilityCloudStrict.V80.M1_M2_M3_consistency_and_strict_independence} & M1--M3 3/3 indep. (Thm.~\ref{thm:M123-independence}) & \texttt{Std-3} \\
+70 & \leanid{ProbabilityCloudStrict.V80.cosmic_axioms_do_not_entail_agent} & Agentless cosmos (Thm.~\ref{thm:agentless-cosmos}) & \texttt{Std-3} \\
+71 & \leanid{ProbabilityCloudStrict.V80.agent_gate_derives_P1_selection_collapse} & Gate derives P1 (Thm.~\ref{thm:gate-P1}) & \texttt{Std-3} \\
+72 & \leanid{ProbabilityCloudStrict.V80.agent_gate_derives_P2_intelligence_metric} & Gate derives P2 (Thm.~\ref{thm:gate-P2}) & \texttt{Std-3} \\
+73 & \leanid{ProbabilityCloudStrict.V80.free_agent_K2_reweighting_strict_gain} & Free-agent $\pi_\gamma$ (Thm.~\ref{thm:free-agent-reweight}) & \texttt{Std-3} \\
+
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Module 9: \texttt{V90\_ClosureTheorems.lean} (7 declarations)}} \\
+\midrule
+74 & \leanid{ProbabilityCloudStrict.V90.finite_time_discrete_gronwall_convergence} & Discrete Gr\"onwall (Thm.~\ref{thm:discrete-gronwall}) & \texttt{Std-3} \\
+75 & \leanid{ProbabilityCloudStrict.V90.finite_time_gronwall_vanishes_as_variance_zero} & Uniform $O(\sigma^2)\to 0$ (Cor.~\ref{cor:gronwall-vanish}) & \texttt{Std-3} \\
+76 & \leanid{ProbabilityCloudStrict.V90.T5_civilization_synergy_phase_threshold} & T5 bistable flow (Thm.~\ref{thm:T5-civ}) & \texttt{Std-3} \\
+77 & \leanid{ProbabilityCloudStrict.V90.truth_degree_invariance_and_window_monotonicity} & Truth-Degree window (Thm.~\ref{thm:truth-degree}) & \texttt{Std-3} \\
+78 & \leanid{ProbabilityCloudStrict.V90.falsification_firewall_isolation} & MIC firewall isol. (Thm.~\ref{thm:firewall-isolation}) & \textbf{\texttt{0 axioms}} \\
+79 & \leanid{ProbabilityCloudStrict.V90.landauer_k_step_erasure_lower_bound} & $k$-step Landauer (Thm.~\ref{thm:landauer-kstep}) & \texttt{Std-3} \\
+80 & \leanid{ProbabilityCloudStrict.V90.bhattacharyya_overlap_bounds_and_identity} & Bhattacharyya bounds (Thm.~\ref{thm:resonance-bhattacharyya}) & \texttt{Std-3} \\
+\end{longtable}
+\end{center}
+
+\subsection{Concluding Remarks}
+
+The \emph{Theory of Probability Cloud Evolution} (\texttt{v1.0.0}) demonstrates that broad cross-disciplinary dynamical synthesis need not sacrifice deductive rigor, epistemic transparency, or empirical falsifiability. By untangling objective agentless cosmic postulates (M1--M3, proved 3/3 strictly pairwise independent) from conditionally derived agential laws (P1--P2 and Stage~3 free-agent reweighting) across an explicit structural phase gate, enforcing a mechanically verified cross-book falsification firewall (MIC-1--4), proving 80 theorems and boundary counterexamples in Lean~4 with zero \texttt{sorry} placeholders and zero custom axioms, and committing all phenomenological \LayerB{} models to three preregistered out-of-sample falsification tracks, the framework cleanly hands its verified mathematical skeleton to independent kernel audit and its empirical predictions to the verdict of future data.
+
+\begin{thebibliography}{99}
+
+\bibitem{AmbrosioGigliSavare2008}
+L.~Ambrosio, N.~Gigli, and G.~Savar\'e, \emph{Gradient Flows in Metric Spaces and in the Space of Probability Measures}, 2nd ed., Lectures in Mathematics ETH Z\"urich, Birkh\"auser, Basel, 2008.
+
+\bibitem{BenamouBrenier2000}
+J.-D.~Benamou and Y.~Brenier, ``A computational fluid mechanics solution to the Monge--Kantorovich mass transfer problem,'' \emph{Numerische Mathematik}, vol.~84, no.~3, pp.~375--393, 2000.
+
+\bibitem{Chalmers1995}
+D.~J.~Chalmers, ``Facing up to the problem of consciousness,'' \emph{Journal of Consciousness Studies}, vol.~2, no.~3, pp.~200--219, 1995.
+
+\bibitem{Charig1986}
+C.~R.~Charig, D.~R.~Webb, S.~R.~Payne, and J.~E.~Wickham, ``Comparison of treatment of renal calculi by open surgery, percutaneous nephrolithotomy, and extracorporeal shockwave lithotripsy,'' \emph{British Medical Journal (Clinical Research Ed.)}, vol.~292, no.~6524, pp.~879--882, 1986.
+
+\bibitem{Damasio1994}
+A.~R.~Damasio, \emph{Descartes' Error: Emotion, Reason, and the Human Brain}, G.~P.~Putnam's Sons, New York, 1994.
+
+\bibitem{deMouraUllrich2021}
+L.~de~Moura and S.~Ullrich, ``The Lean~4 theorem prover and programming language,'' in \emph{Automated Deduction -- CADE 28}, LNCS vol.~12699, Springer, pp.~625--635, 2021.
+
+\bibitem{Eigen1971}
+M.~Eigen, ``Selforganization of matter and the evolution of biological macromolecules,'' \emph{Naturwissenschaften}, vol.~58, no.~10, pp.~465--523, 1971.
+
+\bibitem{Godel1931}
+K.~G\"odel, ``\"Uber formal unentscheidbare S\"atze der Principia Mathematica und verwandter Systeme~I,'' \emph{Monatshefte f\"ur Mathematik und Physik}, vol.~38, pp.~173--198, 1931.
+
+\bibitem{Hoel2013}
+E.~P.~Hoel, L.~Albantakis, and G.~Tononi, ``Quantifying causal emergence shows that macro can beat micro,'' \emph{Proceedings of the National Academy of Sciences (PNAS)}, vol.~110, no.~49, pp.~19790--19795, 2013.
+
+\bibitem{Jin2023}
+Z.~Jin, Y.~Chen, F.~Leeb, L.~Gresele, O.~Kamal, Z.~Lyu, K.~Blin, F.~Gonzalez Adauto, M.~Kleiman-Weiner, M.~Sachan, and B.~Sch\"olkopf, ``CLADDER: Assessing causal reasoning in language models,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~36, 2023.
+
+\bibitem{JKO1998}
+R.~Jordan, D.~Kinderlehrer, and F.~Otto, ``The variational formulation of the Fokker--Planck equation,'' \emph{SIAM Journal on Mathematical Analysis}, vol.~29, no.~1, pp.~1--17, 1998.
+
+\bibitem{Kolmogorov1933}
+A.~N.~Kolmogorov, \emph{Grundbegriffe der Wahrscheinlichkeitsrechnung}, Springer, Berlin, 1933 (English translation: \emph{Foundations of the Theory of Probability}, Chelsea, 1950).
+
+\bibitem{Kramers1940}
+H.~A.~Kramers, ``Brownian motion in a field of force and the diffusion model of chemical reactions,'' \emph{Physica}, vol.~7, no.~4, pp.~284--304, 1940.
+
+\bibitem{Landauer1961}
+R.~Landauer, ``Irreversibility and heat generation in the computing process,'' \emph{IBM Journal of Research and Development}, vol.~5, no.~3, pp.~183--191, 1961.
+
+\bibitem{Laplace1814}
+P.-S.~Laplace, \emph{Essai philosophique sur les probabilit\'es}, Courcier, Paris, 1814.
+
+\bibitem{Oseledets1968}
+V.~I.~Oseledets, ``A multiplicative ergodic theorem. Lyapunov characteristic numbers for dynamical systems,'' \emph{Transactions of the Moscow Mathematical Society}, vol.~19, pp.~197--231, 1968.
+
+\bibitem{Otto2001}
+F.~Otto, ``The geometry of dissipative evolution equations: the porous medium equation,'' \emph{Communications in Partial Differential Equations}, vol.~26, no.~1--2, pp.~101--174, 2001.
+
+\bibitem{Pearl2009}
+J.~Pearl, \emph{Causality: Models, Reasoning, and Inference}, 2nd ed., Cambridge University Press, Cambridge, 2009.
+
+\bibitem{Shannon1948}
+C.~E.~Shannon, ``A mathematical theory of communication,'' \emph{Bell System Technical Journal}, vol.~27, no.~3--4, pp.~379--423 and 623--656, 1948.
+
+\bibitem{Shumailov2024}
+I.~Shumailov, Z.~Shumaylov, Y.~Zhao, N.~Papernot, R.~Anderson, and Y.~Gal, ``AI models collapse when trained on recursively generated data,'' \emph{Nature}, vol.~631, pp.~755--759, 2024.
+
+\bibitem{Turing1936}
+A.~M.~Turing, ``On computable numbers, with an application to the Entscheidungsproblem,'' \emph{Proceedings of the London Mathematical Society}, ser.~2, vol.~42, pp.~230--265, 1936.
+
+\bibitem{Villani2009}
+C.~Villani, \emph{Optimal Transport: Old and New}, Grundlehren der mathematischen Wissenschaften, vol.~338, Springer, Berlin, 2009.
+
+\end{thebibliography}
+
+\end{document}

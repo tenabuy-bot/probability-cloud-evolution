@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+message: "If you cite this theoretical framework or its Lean 4 formalization, please cite it using the metadata below."
+type: software
+title: "Theory of Probability Cloud Evolution: A Stratified 3+2 Axiomatic Framework for Non-Equilibrium Dynamics, Agential Emergence, and Mechanically Verified Convergence (v1.0.0)"
+version: "1.0.0"
+date-released: "2026-12-21"
+authors:
+  - family-names: "Xiong"
+    given-names: "Wei"
+    name-particle: ""
+    alias: "熊巍"
+    orcid: "https://orcid.org/0009-0003-1484-4984"
+    affiliation: "Independent Researcher"
+repository-code: "https://github.com/tenabuy-bot/probability-cloud-evolution"
+url: "https://github.com/tenabuy-bot/probability-cloud-evolution"
+doi: "10.5281/zenodo.24454845"
+license: "CC-BY-4.0"
+abstract: >-
+  We present the final archival academic edition (v1.0.0) of the Theory of Probability Cloud
+  Evolution (Book II of the Xiong Wei Trilogy), centered on an object-subject decoupled "3+2"
+  stratified axiomatic architecture: three strictly independent objective cosmic meta-axioms
+  (M1: probabilistic reality and total-entropy ledger; M2: metastable attractors and saddle
+  barriers; M3: universal coupling and spectral resonance), bridged via a four-stage
+  structural Agent Birth Phase Gate to two conditionally derived agential laws (P1: selection
+  as Bayesian/interventional collapse; P2: intelligence as effective chain volume and entropy
+  control cost). All 80 formal theorems and counterexamples across five thematic pillars—
+  including discrete Fokker-Planck H-theorems, n-dimensional Schur-complement contraction,
+  tight M-agent synergy bounds (1 - 1/M), Pearl do-operator structural causal non-identifiability,
+  Eigen error catastrophe, finite-time discrete Grönwall O(sigma^2) convergence, exact cubic
+  failure-value threshold (p3 ≈ 0.6823), and cross-book falsification firewall insulation—are
+  mechanically verified in Lean 4 (v4.14.0 + Mathlib4) with zero sorry placeholders and zero
+  custom axioms. The release includes English and Chinese formal academic preprints (PDF/LaTeX/MD),
+  a full 80-theorem machine audit log, and three preregistered out-of-sample falsification protocols.
+keywords:
+  - probability cloud evolution
+  - non-equilibrium statistical dynamics
+  - Lean 4 formal verification
+  - axiomatic independence
+  - causal inference and do-operator
+  - multi-agent synergy
+  - complex systems
+  - epistemic stratification
+preferred-citation:
+  type: article
+  title: "Theory of Probability Cloud Evolution: A Stratified 3+2 Axiomatic Framework for Non-Equilibrium Dynamics, Agential Emergence, and Mechanically Verified Convergence"
+  authors:
+    - family-names: "Xiong"
+      given-names: "Wei"
+      orcid: "https://orcid.org/0009-0003-1484-4984"
+  year: 2026
+  version: "1.0.0"
+  doi: "10.5281/zenodo.24454845"
+  publisher:
+    name: "Zenodo"

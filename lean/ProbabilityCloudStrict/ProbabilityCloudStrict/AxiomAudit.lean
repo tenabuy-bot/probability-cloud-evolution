@@ -1,0 +1,108 @@
+import ProbabilityCloudStrict
+
+/-!
+# 全量公理溯源审计 (`AxiomAudit`)
+
+本文件对《概率云演化论》全书严格形式化工程中的每一条核心定理与反例运行 `#print axioms`，
+接受 Lean 4 内核的最高级别审计：
+- 仅允许 Lean 4 / Mathlib 的三大基础逻辑公理：`propext`、`Classical.choice`、`Quot.sound`；
+- 严禁出现 `sorryAx` 或任何自定义 `axiom`（彻底杜绝空壳 axiom 骗绿灯）。
+-/
+
+-- Chapter 1
+#print axioms ProbabilityCloudStrict.Ch1.FinDist.shannonEntropy_nonneg
+#print axioms ProbabilityCloudStrict.Ch1.FinDist.gibbs_inequality
+#print axioms ProbabilityCloudStrict.Ch1.FinDist.gibbs_eq_zero_iff
+#print axioms ProbabilityCloudStrict.Ch1.FinDist.shannonEntropy_le_log_card
+#print axioms ProbabilityCloudStrict.Ch1.lyapunov_predictability_horizon
+#print axioms ProbabilityCloudStrict.Ch1.effective_boundary_monotone_and_tail_bound
+#print axioms ProbabilityCloudStrict.Ch1.collapse_idempotent
+#print axioms ProbabilityCloudStrict.Ch1.collapse_strictly_irreversible
+#print axioms ProbabilityCloudStrict.Ch1.law_of_total_expectation
+#print axioms ProbabilityCloudStrict.Ch1.law_of_total_variance
+#print axioms ProbabilityCloudStrict.Ch1.expected_cond_variance_le_variance
+#print axioms ProbabilityCloudStrict.Ch1.schur_complement_loewner_contraction
+#print axioms ProbabilityCloudStrict.Ch1.kalman_projection_strict_entropy_drop
+#print axioms ProbabilityCloudStrict.Ch1.discrete_fokker_planck_H_theorem
+#print axioms ProbabilityCloudStrict.Ch1.pure_diffusion_shannon_entropy_arrow
+#print axioms ProbabilityCloudStrict.Ch1.ornstein_uhlenbeck_exact_dynamics
+
+-- Chapter 2
+#print axioms ProbabilityCloudStrict.Ch2.probability_chain_error_bound
+#print axioms ProbabilityCloudStrict.Ch2.max_reliable_chain_length_scaling
+#print axioms ProbabilityCloudStrict.Ch2.process_verification_prevents_blowup
+#print axioms ProbabilityCloudStrict.Ch2.total_correlation_eq_klDiv
+#print axioms ProbabilityCloudStrict.Ch2.shannon_entropy_subadditive
+#print axioms ProbabilityCloudStrict.Ch2.joint_entropy_ge_marginal
+#print axioms ProbabilityCloudStrict.Ch2.normalized_synergy_eta_rigorous
+#print axioms ProbabilityCloudStrict.Ch2.equal_entropy_synergy_tight_bound
+#print axioms ProbabilityCloudStrict.Ch2.continuous_gaussian_differential_entropy_negative_counterexample
+#print axioms ProbabilityCloudStrict.Ch2.undiluted_pairwise_resonance_scale_invariant
+
+-- Chapter 3
+#print axioms ProbabilityCloudStrict.Ch3.T1_soft_modus_ponens
+#print axioms ProbabilityCloudStrict.Ch3.T1_fano_entropy_bound
+#print axioms ProbabilityCloudStrict.Ch3.T1_fano_bound_tendsto_zero
+#print axioms ProbabilityCloudStrict.Ch3.T1_damped_liar_paradox_convergence
+#print axioms ProbabilityCloudStrict.Ch3.ConfoundedSCM.T2_backdoor_adjustment
+#print axioms ProbabilityCloudStrict.Ch3.ConfoundedSCM.T2_spurious_correlation_zero_causal_effect
+#print axioms ProbabilityCloudStrict.Ch3.T2_rooster_arbitrarily_high_correlation_zero_causality
+#print axioms ProbabilityCloudStrict.Ch3.T2_simpsons_paradox_strict_reversal
+#print axioms ProbabilityCloudStrict.Ch3.T2_non_identifiability_from_observational_data
+#print axioms ProbabilityCloudStrict.Ch3.causal_propagation_decay_depth
+#print axioms ProbabilityCloudStrict.Ch3.T3_koopman_duality_and_invariance
+#print axioms ProbabilityCloudStrict.Ch3.T3_isolated_attractor_occupation_is_time_invariant
+#print axioms ProbabilityCloudStrict.Ch3.T4_metacognitive_calibration_gain
+#print axioms ProbabilityCloudStrict.Ch3.reason_emotion_double_well_unification
+
+-- Chapter 4
+#print axioms ProbabilityCloudStrict.Ch4.eigen_error_catastrophe_threshold
+#print axioms ProbabilityCloudStrict.Ch4.cantor_universal_strictly_exceeds_algorithmic
+#print axioms ProbabilityCloudStrict.Ch4.halting_problem_undecidable
+
+-- Chapter 5
+#print axioms ProbabilityCloudStrict.Ch5.jensen_multiplicative_distortion_counterexample
+#print axioms ProbabilityCloudStrict.Ch5.quadratic_taylor_remainder_bound
+#print axioms ProbabilityCloudStrict.Ch5.taylor_second_order_convergence_bound
+#print axioms ProbabilityCloudStrict.Ch5.non_uniqueness_of_four_factor_product_audit
+#print axioms ProbabilityCloudStrict.Ch5.open_dissipative_non_conservation_and_landauer
+#print axioms ProbabilityCloudStrict.Ch5.failure_self_information_exact_threshold
+#print axioms ProbabilityCloudStrict.Ch5.support_pruning_exact_entropy_drop
+#print axioms ProbabilityCloudStrict.Ch5.kramers_escape_vanishes_at_zero
+#print axioms ProbabilityCloudStrict.Ch5.interior_optimal_exploration_rate_and_ten_percent_audit
+
+-- Revised Five Axioms (A1'-A5' -> R1-R7)
+#print axioms ProbabilityCloudStrict.RevisedAxioms.metastableV_hasDerivAt
+#print axioms ProbabilityCloudStrict.RevisedAxioms.R1_metastable_barrier_dichotomy
+#print axioms ProbabilityCloudStrict.RevisedAxioms.R2_resonance_unique_global_peak
+#print axioms ProbabilityCloudStrict.RevisedAxioms.R2_resonance_breaks_critical_threshold
+#print axioms ProbabilityCloudStrict.RevisedAxioms.R3_domino_cascade_extinction_vs_sustained
+#print axioms ProbabilityCloudStrict.RevisedAxioms.R4_markov_data_processing_inequality
+#print axioms ProbabilityCloudStrict.RevisedAxioms.R5_intelligence_order_and_physical_separation
+#print axioms ProbabilityCloudStrict.RevisedAxioms.R6_critical_saddle_leverage
+#print axioms ProbabilityCloudStrict.RevisedAxioms.R7_closed_dissipation_must_freeze
+#print axioms ProbabilityCloudStrict.RevisedAxioms.R8_chain_volume_dominates_single_line
+#print axioms ProbabilityCloudStrict.RevisedAxioms.R8_control_information_exact_and_asymmetry
+
+-- V7.2 Rigor Audit Gap-Closing Theorems
+#print axioms ProbabilityCloudStrict.V72.equal_entropy_synergy_attains_bound
+#print axioms ProbabilityCloudStrict.V72.intelligence_profile_partial_order_not_total
+#print axioms ProbabilityCloudStrict.V72.nonuniform_pruning_entropy_increase_counterexample
+#print axioms ProbabilityCloudStrict.V72.multilinear_veto_zero_uniqueness
+#print axioms ProbabilityCloudStrict.V72.cubic_failure_root_unique_and_bounds
+
+-- V8.0 Three Objective Meta-Axioms + Agent Gate -> P1/P2 & Free Agent Reweighting
+#print axioms ProbabilityCloudStrict.V80.M1_M2_M3_consistency_and_strict_independence
+#print axioms ProbabilityCloudStrict.V80.cosmic_axioms_do_not_entail_agent
+#print axioms ProbabilityCloudStrict.V80.agent_gate_derives_P1_selection_collapse
+#print axioms ProbabilityCloudStrict.V80.agent_gate_derives_P2_intelligence_metric
+#print axioms ProbabilityCloudStrict.V80.free_agent_K2_reweighting_strict_gain
+
+-- V9.0 Archival Closure Theorems (7 theorems -> 80/80 total)
+#print axioms ProbabilityCloudStrict.V90.finite_time_discrete_gronwall_convergence
+#print axioms ProbabilityCloudStrict.V90.finite_time_gronwall_vanishes_as_variance_zero
+#print axioms ProbabilityCloudStrict.V90.T5_civilization_synergy_phase_threshold
+#print axioms ProbabilityCloudStrict.V90.truth_degree_invariance_and_window_monotonicity
+#print axioms ProbabilityCloudStrict.V90.falsification_firewall_isolation
+#print axioms ProbabilityCloudStrict.V90.landauer_k_step_erasure_lower_bound
+#print axioms ProbabilityCloudStrict.V90.bhattacharyya_overlap_bounds_and_identity

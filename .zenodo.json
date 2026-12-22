@@ -1,0 +1,31 @@
+{
+  "title": "Theory of Probability Cloud Evolution: A Stratified 3+2 Axiomatic Framework for Non-Equilibrium Dynamics, Agential Emergence, and Mechanically Verified Convergence (Final Archival Release v1.0.0)",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-21",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Xiong, Wei",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0003-1484-4984"
+    }
+  ],
+  "description": "<p><strong>Final Archival Academic Release (v1.0.0)</strong> of <em>Theory of Probability Cloud Evolution: Generalized Evolutionary Dynamics</em> (《概率云演化论：广义演化动力学》, Book II of the Xiong Wei Trilogy).</p><p><strong>Core Theoretical Contribution:</strong> Resolves object-subject conflation in generalized evolutionary dynamics via a strictly stratified <strong>3+2 Axiomatic Architecture</strong>: three strictly independent objective cosmic meta-axioms (M1: probabilistic ontology &amp; total-entropy ledger; M2: metastable attractors &amp; barrier dichotomy; M3: non-isolated coupling &amp; Lorentzian resonance), connected via a four-stage structural <em>Agent Birth Phase Gate</em> to two conditionally derived agential laws (P1: selection as Bayesian/interventional collapse; P2: intelligence as effective chain volume &amp; entropy control cost).</p><p><strong>Machine-Checked Formal Verification (Lean 4 v4.14.0 + Mathlib4):</strong> Companion repository <code>ProbabilityCloudStrict</code> (9 modules, <strong>80 theorems and counterexamples</strong>) verified with <strong>0 <code>sorry</code></strong> and <strong>0 custom <code>axiom</code></strong> declarations (1 pure constructive theorem using 0 axioms, 2 computability theorems using only <code>[propext]</code>, and 77 analytical/probabilistic theorems strictly within <code>[propext, Classical.choice, Quot.sound]</code>). Includes formal proofs of M1–M3 independence, discrete Fokker–Planck H-theorem, tight M-agent synergy bound <code>1 - 1/M</code>, Bhattacharyya overlap bounds, Pearl <code>do</code>-operator Simpson reversal &amp; observational non-identifiability, T5 collective phase threshold, Eigen error catastrophe, discrete finite-time Grönwall <code>O(sigma^2)</code> convergence, cubic failure-value root <code>p3 ≈ 0.6823</code>, and cross-book falsification firewall insulation.</p><p><strong>Epistemic Hygiene &amp; Falsifiability:</strong> Every claim carries an explicit epistemic passport (<code>Layer A</code> mathematical theorems, <code>Layer B-Phys</code> decoupled physical interface, <code>Layer B</code> empirical/phenomenological models, <code>Layer C</code> philosophical orientation), accompanied by three preregistered out-of-sample falsification protocols (Lock 4).</p><p><strong>Package Contents:</strong> English formal preprint (LaTeX + PDF), Chinese formal preprint (Markdown + PDF + DOCX), V8.0 full formal monograph supplement, portable Lean 4 formalization with GitHub Actions CI, verbatim 80-theorem Lean 4 axiom audit log, theorem-to-Lean CSV index, and SHA-256 checksums.</p>",
+  "keywords": [
+    "Probability Cloud Evolution",
+    "Non-equilibrium Statistical Dynamics",
+    "Lean 4 Formal Verification",
+    "Axiomatic Independence",
+    "Causal Inference",
+    "do-Operator",
+    "Multi-Agent Synergy",
+    "Fokker-Planck H-Theorem",
+    "Complex Systems",
+    "Preregistered Falsification"
+  ],
+  "notes": "Dual-licensed: Academic preprints and monograph documentation under CC-BY-4.0; Lean 4 formalization code under MIT License. Replace placeholder ORCID (0009-0003-1484-4984) with the author's registered ORCID prior to Zenodo publication."
+}
