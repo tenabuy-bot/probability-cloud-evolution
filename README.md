@@ -2,7 +2,7 @@
 ### 《概率云演化论：广义演化动力学》学术定版归档库（GitHub · Zenodo · ORCID · Lean 4）
 
 [![Lean 4 CI](https://github.com/tenabuy-bot/probability-cloud-evolution/actions/workflows/lean_ci.yml/badge.svg)](https://github.com/tenabuy-bot/probability-cloud-evolution/actions/workflows/lean_ci.yml)
-[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24454845.svg)](https://doi.org/10.5281/zenodo.24454845)
+[![DOI](https://img.shields.io/badge/Zenodo%20DOI-10.5281%2Fzenodo.24454845-blue.svg)](https://doi.org/10.5281/zenodo.24454845)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0003--1484--4984-A6CE39?logo=orcid)](https://orcid.org/0009-0003-1484-4984)
 [![Lean 4 Verified](https://img.shields.io/badge/Lean_4.14.0-80%2F80_Theorems_%7C_0_sorry_%7C_0_custom_axioms-1B365D)](audit/lean4_axiom_audit_80_theorems.log)
 [![License](https://img.shields.io/badge/License-CC--BY--4.0_%2F_MIT-0F766E)](LICENSE)
@@ -43,7 +43,6 @@ This repository archives the **final citable academic release (`v1.0.0`)** of *T
 ├── CITATION.cff                                       # GitHub / Zenodo / ORCID citation metadata
 ├── .zenodo.json                                       # Zenodo archival deposit schema
 ├── LICENSE                                            # Dual license: CC-BY-4.0 (papers) + MIT (Lean 4)
-├── UPLOAD_CHECKLIST_GitHub_Zenodo_ORCID.md            # Final 4-step upload & DOI/ORCID binding guide
 ├── .github/workflows/lean_ci.yml                      # Automated Lean 4 CI (builds & audits all 80 theorems)
 ├── paper/
 │   ├── Theory_of_Probability_Cloud_Evolution_v1.0_EN.tex   # International English preprint (LaTeX source)
